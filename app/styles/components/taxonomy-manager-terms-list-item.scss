@@ -13,7 +13,7 @@
   &.selected {
     background-color: light-dark(var(--lightest-grey), var(--grey));
 
-    &:focus,
+    &:focus-visible,
     &:hover {
       background-color: light-dark(var(--lightest-red), var(--dark-red));
       border-color: light-dark(var(--red), var(--lighter-red));
