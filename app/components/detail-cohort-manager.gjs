@@ -85,9 +85,8 @@ export default class DetailCohortManagerComponent extends Component {
   @cached
   get schools() {
     const schools = this.cohortProxies.map((p) => p.school);
-    return [...new Map(schools.map((s) => [s.id, s])).values()].sort((a, b) =>
-      a.get('title').localeCompare(b.get('title')),
-    );
+    const uniqueSchools = new Set(schools);
+    return [...uniqueSchools].sort((a, b) => a.title.localeCompare(b.title));
   }
 
   get selectedSchool() {
@@ -100,9 +99,8 @@ export default class DetailCohortManagerComponent extends Component {
     const programs = this.cohortProxies
       .filter((p) => p.school === this.selectedSchool)
       .map((p) => p.program);
-    return [...new Map(programs.map((p) => [p.id, p])).values()].sort((a, b) =>
-      a.get('title').localeCompare(b.get('title')),
-    );
+    const uniquePrograms = new Set(programs);
+    return [...uniquePrograms].sort((a, b) => a.title.localeCompare(b.title));
   }
 
   @cached
