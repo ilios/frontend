@@ -98,6 +98,7 @@ export default class DatePickerModifier extends Modifier {
       maxDate: maxDate ?? null,
       minDate: minDate ?? null,
       disableMobile: isTesting(),
+      animate: !isTesting(),
       disable: [
         // If a list of allowed weekdays is given,
         // then disable all dates that don't fall on these weekdays.
