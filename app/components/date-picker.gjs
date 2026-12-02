@@ -1,4 +1,5 @@
 import 'flatpickr/dist/flatpickr.css';
+import '../styles/components/flatpickr.scss';
 
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
