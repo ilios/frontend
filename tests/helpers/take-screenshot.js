@@ -40,6 +40,17 @@ export const takeComponentScreenshot = async (assert, description = '') => {
   });
 };
 
+export const takeElementScreenshot = async (element, assert, description = '') => {
+  const filename = getUniqueName(assert, description);
+  assert.true(element instanceof Element, 'Unable to capture passed element for screenshot.');
+  if (!shouldTakeScreenshots()) {
+    return;
+  }
+  return snap(element, filename, {
+    backgroundColor: 'hsl(0, 0%, 98%)',
+  });
+};
+
 async function snap(element, filename, options) {
   const snapOptions = Object.assign(
     {

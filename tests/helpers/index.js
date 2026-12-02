@@ -79,5 +79,5 @@ export { default as jwtEncode } from './jwt-encode';
 export { freezeDateAt, unfreezeDate } from './mockdate';
 export { default as setPreferReducedMotion } from './set-prefer-reduced-motion';
 export { default as setupAuthentication } from './setup-authentication';
-export { takeComponentScreenshot,takeScreenshot } from './take-screenshot';
+export { takeComponentScreenshot, takeElementScreenshot, takeScreenshot } from './take-screenshot';
 export { default as waitForResource } from './wait-for-resource';
