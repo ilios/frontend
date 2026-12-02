@@ -11,7 +11,7 @@ export const takeScreenshot = async (assert, description = '') => {
   const filename = getUniqueName(assert, description);
   assert.true(
     element instanceof Element,
-    'Unable to capture element for screenshot. Ensure you are using takeComponentScreenhot if this is an integration test.',
+    'Discovered element for screenshot; ensure you are using takeComponentScreenshot if this is an integration test.',
   );
   if (!shouldTakeScreenshots()) {
     return;
@@ -30,7 +30,7 @@ export const takeComponentScreenshot = async (assert, description = '') => {
   } while (element && !(element instanceof Element));
   assert.true(
     element instanceof Element,
-    'Unable to capture element for screenshot. Ensure you are using takeScreenhot if this is an acceptance test.',
+    'Discovered element for screenshot; ensure you are using takeScreenshot if this is an acceptance test.',
   );
   if (!shouldTakeScreenshots()) {
     return;
@@ -42,7 +42,7 @@ export const takeComponentScreenshot = async (assert, description = '') => {
 
 export const takeElementScreenshot = async (element, assert, description = '') => {
   const filename = getUniqueName(assert, description);
-  assert.true(element instanceof Element, 'Unable to capture passed element for screenshot.');
+  assert.true(element instanceof Element, 'Valid element passed for screenshot');
   if (!shouldTakeScreenshots()) {
     return;
   }
