@@ -17,6 +17,7 @@ import { date, string } from 'yup';
 
 import YupValidations from '../classes/yup-validations';
 import pick from '../helpers/pick';
+import focus from '../modifiers/focus';
 import { findById } from '../utils/array-helpers';
 import CopyButton from './copy-button';
 import DatePicker from './date-picker';
@@ -479,6 +480,7 @@ export default class LearningmaterialManagerComponent extends Component {
                   type="text"
                   value={{this.title}}
                   disabled={{this.save.isRunning}}
+                  {{focus}}
                   {{this.validations.attach "title"}}
                   {{on "input" (pick "target.value" (set this "title"))}}
                 />
@@ -733,6 +735,7 @@ export default class LearningmaterialManagerComponent extends Component {
                 @add={{this.addTerm}}
                 @remove={{this.removeTerm}}
                 @targetItemTitle={{this.title}}
+                @ignoreFocus={{true}}
               />
             {{/if}}
 
