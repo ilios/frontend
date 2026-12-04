@@ -28,6 +28,7 @@
     "lint:js:fix": "eslint . --fix",
     "start": "vite",
     "test": "vite build --mode development && ember exam --path dist --parallel=${EMBER_EXAM_CONCURRENCY:-8} --load-balance",
+    "test:darkmode": "pnpm run test --config-file=testem/dark-mode-config.cjs",
     "lint:intl": "ember-intl-lint",
     "lint:intl:fix": "ember-intl-lint --fix",
     "deploy:production": "pnpm run build --outDir=tmp/deploy-dist && EMBER_CLI_DEPLOY_REUSE_BUILD=true ember deploy production --activate",
