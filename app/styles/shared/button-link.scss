@@ -1,0 +1,24 @@
+@use "../mixins" as m;
+.button-link {
+  @include m.ilios-button;
+  @include m.font-size("base");
+  font-weight: 400;
+  text-align: center;
+
+  &:visited {
+    color: light-dark(var(--white), var(--black));
+  }
+
+  &:hover,
+  &:focus {
+    color: light-dark(var(--white), var(--black));
+    text-decoration: none;
+  }
+  &:focus {
+    outline: 1px dotted light-dark(var(--black), var(--white));
+    color: light-dark(var(--white), var(--black));
+  }
+  &:hover {
+    background-color: light-dark(var(--light-blue), var(--brighter-blue));
+  }
+}
