@@ -94,10 +94,6 @@
   display: block;
   padding: 0;
 
-  &.empty {
-    padding: 0;
-  }
-
   table {
     thead {
       background-color: light-dark(var(--lightest-grey), var(--dark-grey));
