@@ -217,7 +217,7 @@ importers:
         version: 5.9.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@ember-data/request-utils':
         specifier: 5.9.1
-        version: 5.9.1(@babel/core@7.29.17(supports-color@8.1.1))(ember-inflector@6.0.0(@babel/core@7.29.17(supports-color@8.1.1)))(supports-color@8.1.1)
+        version: 5.9.1(@babel/core@7.29.17(supports-color@8.1.1))(ember-inflector@7.0.2(@babel/core@7.29.17(supports-color@8.1.1)))(supports-color@8.1.1)
       '@ember-data/serializer':
         specifier: 5.9.1
         version: 5.9.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
@@ -399,8 +399,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0(@babel/core@7.29.17(supports-color@8.1.1))
       ember-inflector:
-        specifier: ^6.0.0
-        version: 6.0.0(@babel/core@7.29.17(supports-color@8.1.1))
+        specifier: ^7.0.2
+        version: 7.0.2(@babel/core@7.29.17(supports-color@8.1.1))
       ember-intl:
         specifier: ^9.1.0
         version: 9.4.2(@babel/core@7.29.17(supports-color@8.1.1))(@ember/test-helpers@5.8.1(@babel/core@7.29.17(supports-color@8.1.1)))
@@ -3728,8 +3728,8 @@ packages:
     resolution: {integrity: sha512-zGPvt934h08gxdemIZz29XRn4cdwn51UxlodKtDkiahGrEpiSQ6qH8nvXGwDhQvZsf8zGumnXqcmDYYA5oFomQ==}
     engines: {node: '>= 22.*', pnpm: '>= 10'}
 
-  ember-inflector@6.0.0:
-    resolution: {integrity: sha512-g6trqBhQHRwlq9bBmoyxhAl0tD0/CaTKK0xWPUgi3BfxFOgGG1bbiwAx+tjyiAkLzDqU+ihyjtT+sd41y6K1hA==}
+  ember-inflector@7.0.2:
+    resolution: {integrity: sha512-/nRSHIUP+5GySIuS8eOg9jNK7ZbrE1RHe5Pn34MxwKamtRROYCx5JiAIRP368tQ4Gt8nYhcr4f8G0TwakKe8bA==}
 
   ember-intl@9.4.2:
     resolution: {integrity: sha512-h1NpOd70pSmP0BRb0YcuYvL9EDBmH3pk45itcosou6o4xoM3ql3gUIJ0/6Jdtg9LejWYS0YRpHZ7NlYdY9z4Yg==}
@@ -8362,13 +8362,13 @@ snapshots:
       - '@glint/template'
       - supports-color
 
-  '@ember-data/request-utils@5.9.1(@babel/core@7.29.17(supports-color@8.1.1))(ember-inflector@6.0.0(@babel/core@7.29.17(supports-color@8.1.1)))(supports-color@8.1.1)':
+  '@ember-data/request-utils@5.9.1(@babel/core@7.29.17(supports-color@8.1.1))(ember-inflector@7.0.2(@babel/core@7.29.17(supports-color@8.1.1)))(supports-color@8.1.1)':
     dependencies:
       '@embroider/macros': 1.21.4(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@warp-drive/core': 5.9.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@warp-drive/utilities': 5.9.1(@babel/core@7.29.17(supports-color@8.1.1))(@warp-drive/core@5.9.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
     optionalDependencies:
-      ember-inflector: 6.0.0(@babel/core@7.29.17(supports-color@8.1.1))
+      ember-inflector: 7.0.2(@babel/core@7.29.17(supports-color@8.1.1))
     transitivePeerDependencies:
       - '@babel/core'
       - '@glint/template'
@@ -11332,7 +11332,7 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
 
-  ember-inflector@6.0.0(@babel/core@7.29.17(supports-color@8.1.1)):
+  ember-inflector@7.0.2(@babel/core@7.29.17(supports-color@8.1.1)):
     dependencies:
       '@embroider/addon-shim': 1.11.0
       decorator-transforms: 2.4.0(@babel/core@7.29.17(supports-color@8.1.1))
