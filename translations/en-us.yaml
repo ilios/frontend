@@ -6,6 +6,7 @@ general:
   academicYears: Academic Years
   accessAllMaterialsForThisCourse: Access All Materials for this Course
   accessibilityAgreement: "This file meets accessibility requirements"
+  accessibilityAgreementOverview: "Meets accessibility requirements"
   accessibilityRequired: Accessibility Required
   accessibilityRequirementsLink: Accessibility Requirements Link
   accommodationIsRequiredForLearnersInSubgroups: "Accommodation is required for learners in the following subgroups: {groups}"
