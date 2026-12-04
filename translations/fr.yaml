@@ -6,6 +6,7 @@ general:
   academicYears: Années Scolaire
   accessAllMaterialsForThisCourse: "Accéder à tout le matériel d'étude pour ce cours"
   accessibilityAgreement: "Ce fichier conforme aux exigences d'accessibilité"
+  accessibilityAgreementOverview: "Conforme aux exigences d'accessibilité"
   accessibilityRequired: Accessibilité requise
   accessibilityRequirementsLink: Lien vers les exigences d'accessibilité
   accommodationIsRequiredForLearnersInSubgroups: "Des aménagements sont nécessaires pour les apprenants des sous-groupes suivants: {groups}"
