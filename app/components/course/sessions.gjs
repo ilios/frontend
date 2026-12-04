@@ -189,10 +189,13 @@ export default class CourseSessionsComponent extends Component {
             />
           {{/if}}
           {{#if (and @canUpdateCourse (gt this.sessionsCount 0))}}
-            <LinkTo @route="course.publishall" @model={{@course}} data-test-publish-all>
-              <button type="button">
-                {{t "general.publicationReview"}}
-              </button>
+            <LinkTo
+              @route="course.publishall"
+              @model={{@course}}
+              class="button-link"
+              data-test-publish-all
+            >
+              {{t "general.publicationReview"}}
             </LinkTo>
           {{/if}}
         </div>
