@@ -43,18 +43,6 @@ export default class ReportsCurriculumHeaderComponent extends Component {
     this.flashMessages.success(this.intl.t('general.copiedCurriculumReportUrl'));
   });
 
-  popperOptions = {
-    placement: 'right',
-    modifiers: [
-      {
-        name: 'flip',
-        options: {
-          fallbackPlacements: ['bottom'],
-        },
-      },
-    ],
-  };
-
   get countSelectedSchools() {
     return this.args.selectedSchoolIds ? this.args.selectedSchoolIds.length : 0;
   }
@@ -213,11 +201,7 @@ export default class ReportsCurriculumHeaderComponent extends Component {
             {{t "general.copyCurriculumReportUrl"}}
           </CopyButton>
           {{#if this.showCopyTooltip}}
-            <IliosTooltip
-              @target={{this.copyButtonElement}}
-              @options={{this.popperOptions}}
-              class="ics-feed-tooltip"
-            >
+            <IliosTooltip @target={{this.copyButtonElement}} class="ics-feed-tooltip">
               {{t "general.copyCurriculumReportUrlTooltip"}}
             </IliosTooltip>
           {{/if}}
@@ -258,11 +242,7 @@ export default class ReportsCurriculumHeaderComponent extends Component {
             {{t "general.runReport"}}
           </button>
           {{#if this.showRunTooltip}}
-            <IliosTooltip
-              @target={{this.runButtonElement}}
-              @options={{this.popperOptions}}
-              class="ics-feed-tooltip"
-            >
+            <IliosTooltip @target={{this.runButtonElement}} class="ics-feed-tooltip">
               {{t "general.runReport"}}
             </IliosTooltip>
           {{/if}}
