@@ -2,8 +2,47 @@
 
 .learningmaterial-manager {
   min-height: 25vh;
+  background-color: light-dark(var(--white), var(--dark-grey));
+  border: 1px solid light-dark(var(--lightest-grey), var(--grey));
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 1rem;
 
-  @include m.ilios-form;
+  @include m.for-laptop-and-up {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 1rem;
+    justify-content: flex-end;
+    justify-items: center;
+    padding: 0.5rem;
+  }
+
+  .ilios-overview {
+    padding: 0 0 0.5rem;
+
+    @include m.for-laptop-and-up {
+      background-color: light-dark(var(--super-light-grey), var(--dark-grey));
+      border: 1px solid light-dark(var(--lightest-grey), var(--grey));
+      padding: 0.5rem 1rem;
+
+      .overview-content {
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      }
+    }
+
+    .overview-content {
+      row-gap: 0.25rem;
+    }
+  }
+
+  .content {
+    @include m.ilios-form;
+    padding-top: 1rem;
+
+    @include m.for-laptop-and-up {
+      flex-grow: 1;
+      padding: 0.5rem;
+    }
+  }
 
   .item {
     @include m.ilios-form-item;
