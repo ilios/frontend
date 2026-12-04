@@ -71,7 +71,7 @@ jobs:
       - name: Install Dependencies
         run: pnpm install
       - name: Run Tests
-        run: pnpm run test --write-execution-file --config-file=testem/dark-mode-config.cjs
+        run: pnpm run test:darkmode --write-execution-file
 
   build:
     name: Build
