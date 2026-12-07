@@ -384,6 +384,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     assert.strictEqual(page.details.learningMaterials.materials.items.length, 4);
     await page.details.learningMaterials.materials.items[0].details();
 
+    await takeScreenshot(assert);
+
     assert.strictEqual(page.details.learningMaterials.manager.name.value, 'learning material 0');
     assert.strictEqual(page.details.learningMaterials.manager.author, 'Jennifer Johnson');
     assert.strictEqual(
@@ -402,6 +404,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     await page.visit({ courseId: this.course.id, details: true });
     assert.strictEqual(page.details.learningMaterials.materials.items.length, 4);
     await page.details.learningMaterials.materials.items[1].details();
+
+    await takeScreenshot(assert);
 
     assert.strictEqual(page.details.learningMaterials.manager.name.value, 'learning material 1');
     assert.strictEqual(page.details.learningMaterials.manager.author, 'Jennifer Johnson');
@@ -425,6 +429,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
       'course lm count correct',
     );
     await page.details.learningMaterials.materials.items[0].details();
+
+    await takeScreenshot(assert);
 
     assert.strictEqual(
       page.details.learningMaterials.manager.name.value,
@@ -501,6 +507,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     );
     await page.details.learningMaterials.materials.items[0].details();
 
+    await takeScreenshot(assert, 'lm a11y check pre-toggle-on');
+
     assert.ok(
       page.details.learningMaterials.manager.hasMarkedAccessibleToggle,
       'lm has an a11y toggle',
@@ -518,6 +526,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     await page.details.learningMaterials.manager.save();
 
     await page.details.learningMaterials.materials.items[0].details();
+
+    await takeScreenshot(assert, 'lm a11y check post-toggle-on');
 
     assert.ok(
       page.details.learningMaterials.manager.hasMarkedAccessibleToggle,
@@ -537,6 +547,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     await page.visit({ courseId: this.course.id, details: true });
     assert.strictEqual(page.details.learningMaterials.materials.items.length, 4);
     await page.details.learningMaterials.materials.items[1].details();
+
+    await takeScreenshot(assert);
 
     assert.strictEqual(page.details.learningMaterials.manager.name.value, 'learning material 1');
     assert.strictEqual(page.details.learningMaterials.manager.author, 'Jennifer Johnson');
@@ -559,6 +571,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     await page.visit({ courseId: this.course.id, details: true });
     assert.strictEqual(page.details.learningMaterials.materials.items.length, 4);
     await page.details.learningMaterials.materials.items[2].details();
+
+    await takeScreenshot(assert);
 
     assert.strictEqual(page.details.learningMaterials.manager.name.value, 'learning material 2');
     assert.strictEqual(page.details.learningMaterials.manager.author, 'Hunter Pence');
@@ -588,6 +602,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     assert.strictEqual(page.details.learningMaterials.materials.items.length, 4);
     await page.details.learningMaterials.materials.items[3].details();
 
+    await takeScreenshot(assert);
+
     assert.strictEqual(page.details.learningMaterials.manager.name.value, 'learning material 3');
     assert.strictEqual(page.details.learningMaterials.manager.author, 'Willie Mays');
     assert.strictEqual(
@@ -611,6 +627,9 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     await page.visit({ courseId: this.course.id, details: true });
     assert.strictEqual(page.details.learningMaterials.materials.items.length, 4);
     await page.details.learningMaterials.materials.items[0].details();
+
+    await takeScreenshot(assert, 'lm pre-edit');
+
     await page.details.learningMaterials.manager.required();
     await page.details.learningMaterials.manager.publicNotes();
     await page.details.learningMaterials.manager.status(3);
@@ -633,6 +652,9 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     assert.strictEqual(page.details.learningMaterials.materials.items[0].status.text, 'status 2');
 
     await page.details.learningMaterials.materials.items[0].details();
+
+    await takeScreenshot(assert, 'lm post-edit');
+
     assert.strictEqual(
       await page.details.learningMaterials.manager.notes.value(),
       `<p>${newNote}</p>`,
@@ -714,6 +736,7 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     await page.visit({ courseId: this.course.id, details: true });
     assert.strictEqual(page.details.learningMaterials.materials.items.length, 4);
     await page.details.learningMaterials.materials.items[0].details();
+
     assert.strictEqual(page.details.learningMaterials.manager.meshManager.selectedTerms.length, 2);
     assert.strictEqual(
       page.details.learningMaterials.manager.meshManager.selectedTerms[0].title,
@@ -724,6 +747,9 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
       'descriptor 2',
     );
     await page.details.learningMaterials.manager.meshManager.search.set('descriptor');
+
+    await takeScreenshot(assert, 'lm search mesh');
+
     assert.strictEqual(page.details.learningMaterials.manager.meshManager.searchResults.length, 6);
     for (let i = 0; i < 6; i++) {
       assert.strictEqual(
@@ -738,6 +764,9 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     assert.notOk(page.details.learningMaterials.manager.meshManager.searchResults[4].isDisabled);
     assert.notOk(page.details.learningMaterials.manager.meshManager.searchResults[5].isDisabled);
     await page.details.learningMaterials.manager.meshManager.searchResults[0].add();
+
+    await takeScreenshot(assert, 'lm search post-add mesh term');
+
     assert.ok(page.details.learningMaterials.manager.meshManager.searchResults[0].isDisabled);
     assert.strictEqual(page.details.learningMaterials.manager.meshManager.selectedTerms.length, 3);
     assert.strictEqual(
@@ -849,6 +878,9 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     await page.details.learningMaterials.manager.startTime.timePicker.hour.select('10');
     await page.details.learningMaterials.manager.startTime.timePicker.minute.select('10');
     await page.details.learningMaterials.manager.startTime.timePicker.ampm.select('AM');
+
+    await takeScreenshot(assert);
+
     await page.details.learningMaterials.manager.save();
     assert.ok(page.details.learningMaterials.materials.items[0].isTimedRelease);
     await page.details.learningMaterials.materials.items[0].details();
@@ -888,6 +920,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     await page.details.learningMaterials.manager.endTime.timePicker.minute.select('11');
     await page.details.learningMaterials.manager.endTime.timePicker.ampm.select('AM');
 
+    await takeScreenshot(assert);
+
     await page.details.learningMaterials.manager.save();
     assert.ok(page.details.learningMaterials.materials.items[0].isTimedRelease);
     await page.details.learningMaterials.materials.items[0].details();
@@ -922,6 +956,9 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
     await page.details.learningMaterials.manager.endTime.timePicker.hour.select('10');
     await page.details.learningMaterials.manager.endTime.timePicker.minute.select('10');
     await page.details.learningMaterials.manager.endTime.timePicker.ampm.select('AM');
+
+    await takeScreenshot(assert);
+
     await page.details.learningMaterials.manager.save();
     assert.ok(page.details.learningMaterials.materials.items[0].isTimedRelease);
     await page.details.learningMaterials.materials.items[0].details();
