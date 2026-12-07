@@ -1,0 +1,6 @@
+@use "../mixins" as m;
+.expand-collapse-button {
+  button {
+    @include m.font-size("base");
+  }
+}
