@@ -169,6 +169,14 @@ b {
   margin: 0.5rem;
 }
 
+.hide-from-phone-screen {
+  display: none;
+
+  @include m.for-tablet-and-up {
+    display: revert;
+  }
+}
+
 .hide-from-small-screen {
   @include m.hide-from-small-screen;
 }
