@@ -10,6 +10,7 @@ import { TrackedAsyncData } from 'ember-async-data';
 import onClickOutside from 'ember-click-outside/modifiers/on-click-outside';
 import { task, timeout } from 'ember-concurrency';
 import t from 'ember-intl/helpers/t';
+import onKey from 'ember-keyboard/modifiers/on-key';
 import set from 'ember-set-helper/helpers/set';
 
 import focus from '../modifiers/focus';
@@ -46,12 +47,24 @@ export default class UserMenuComponent extends Component {
   }
 
   @action
-  keyDown(evt) {
-    const button = evt.target.tagName.toLowerCase() === 'button' ? evt.target : null;
-    let item;
-    if (!button) {
-      item = evt.target.tagName.toLowerCase() === 'li' ? evt.target : evt.target.parentElement;
+  async expandMenu() {
+    if (!this.isOpen) {
+      this.isOpen = true;
+      await this.focusFirstLink.perform();
     }
+  }
+
+  @action closeMenu() {
+    this.isOpen = false;
+  }
+
+  @action
+  keyDown(evt) {
+    // ignore key actions on the menu's button, these handlers are now wired up separately.
+    if (evt.target.tagName.toLowerCase() === 'button') {
+      return;
+    }
+    const item = evt.target.tagName.toLowerCase() === 'li' ? evt.target : evt.target.parentElement;
 
     switch (evt.key) {
       case 'ArrowDown':
@@ -74,16 +87,11 @@ export default class UserMenuComponent extends Component {
   }
 
   async handleArrowDown(event, item) {
-    if (event.target.tagName.toLowerCase() === 'button') {
-      this.isOpen = true;
-      await this.focusFirstLink.perform();
-    } else {
       if (item.nextElementSibling) {
         item.nextElementSibling.querySelector('a').focus();
       } else {
         item.parentElement.firstElementChild.querySelector('a').focus();
       }
-    }
   }
 
   handleArrowUp(item) {
@@ -110,6 +118,11 @@ export default class UserMenuComponent extends Component {
           aria-expanded={{if this.isOpen "true" "false"}}
           data-test-toggle
           {{on "click" this.toggleMenu}}
+          {{onKey "ArrowDown" this.expandMenu}}
+          {{onKey "ArrowLeft" this.closeMenu}}
+          {{onKey "ArrowRight" this.closeMenu}}
+          {{onKey "Escape" this.closeMenu}}
+          {{onKey "Tab" this.closeMenu}}
         >
           <FaIcon @icon={{faUser}} />
           <span id="{{templateId}}-user-menu-title">
