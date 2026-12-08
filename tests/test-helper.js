@@ -17,6 +17,7 @@ import * as QUnit from 'qunit';
 import { setup } from 'qunit-dom';
 
 export async function start(options) {
+  QUnit.config.urlConfig.push({ id: 'takeScreenshots', label: 'Take screenshots' });
   QUnit.done(async () => {
     await stopMSW();
   });
