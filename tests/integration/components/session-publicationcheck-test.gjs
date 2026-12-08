@@ -1,6 +1,6 @@
 import { render } from '@ember/test-helpers';
 import SessionPublicationcheck from 'frontend/components/session-publicationcheck';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/session-publicationcheck';
 import { module, test } from 'qunit';

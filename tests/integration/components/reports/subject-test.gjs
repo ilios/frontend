@@ -1,7 +1,7 @@
 import { render } from '@ember/test-helpers';
 import Subject from 'frontend/components/reports/subject';
 import noop from 'frontend/helpers/noop';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { formatJsonApi } from 'frontend/tests/msw/utils/json-api-formatter.js';
 import { component } from 'frontend/tests/pages/components/reports/subject';

@@ -1,10 +1,10 @@
-import { concat,uniqueId } from '@ember/helper';
+import { concat, uniqueId } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { isEmpty } from '@ember/utils';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
-import { faRotate,faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { faRotate, faSpinner } from '@fortawesome/free-solid-svg-icons';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { task, timeout } from 'ember-concurrency';

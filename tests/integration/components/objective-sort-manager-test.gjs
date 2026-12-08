@@ -1,4 +1,4 @@
-import { click, findAll,render } from '@ember/test-helpers';
+import { click, findAll, render } from '@ember/test-helpers';
 import ObjectiveSortManager from 'frontend/components/objective-sort-manager';
 import noop from 'frontend/helpers/noop';
 import { setupRenderingTest } from 'frontend/tests/helpers';

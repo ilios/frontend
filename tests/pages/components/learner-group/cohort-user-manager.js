@@ -10,7 +10,7 @@ import {
 import userNameInfo from 'frontend/tests/pages/components/user-name-info';
 import userStatus from 'frontend/tests/pages/components/user-status';
 
-import { isInView,scrollTo } from '../../helpers';
+import { isInView, scrollTo } from '../../helpers';
 
 const definition = {
   scope: '[data-test-learner-group-cohort-user-manager]',

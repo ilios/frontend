@@ -1,4 +1,4 @@
-import { currentRouteName,currentURL } from '@ember/test-helpers';
+import { currentRouteName, currentURL } from '@ember/test-helpers';
 import { setupApplicationTest, setupAuthentication, takeScreenshot } from 'frontend/tests/helpers';
 import detailPage from 'frontend/tests/pages/program';
 import page from 'frontend/tests/pages/programs';

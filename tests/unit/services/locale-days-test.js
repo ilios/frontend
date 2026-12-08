@@ -1,4 +1,4 @@
-import { setLocale,setupIntl } from 'ember-intl/test-support';
+import { setLocale, setupIntl } from 'ember-intl/test-support';
 import { freezeDateAt, setupTest, unfreezeDate } from 'frontend/tests/helpers';
 import { DateTime } from 'luxon';
 import { module, test } from 'qunit';

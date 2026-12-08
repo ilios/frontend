@@ -1,4 +1,4 @@
-import { concat,hash } from '@ember/helper';
+import { concat, hash } from '@ember/helper';
 import { LinkTo } from '@ember/routing';
 import { service } from '@ember/service';
 import { ensureSafeComponent } from '@embroider/util';

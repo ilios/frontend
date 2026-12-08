@@ -84,7 +84,7 @@ module('Acceptance | Session - Leadership', function (hooks) {
     assert.strictEqual(studentAdvisors[0].text, '5 guy M. Mc5son');
   });
 
-  test('toggle between collapsed and expanded view modes', async function(assert) {
+  test('toggle between collapsed and expanded view modes', async function (assert) {
     await page.visit({ courseId: this.course.id, sessionId: this.session.id });
 
     assert.notOk(currentURL().includes('sessionLeadershipDetails=true'));
@@ -189,7 +189,11 @@ module('Acceptance | Session - Leadership', function (hooks) {
   });
 
   test('toggle between view and edit modes', async function (assert) {
-    await page.visit({ courseId: this.course.id, sessionId: this.session.id, sessionLeadershipDetails: true });
+    await page.visit({
+      courseId: this.course.id,
+      sessionId: this.session.id,
+      sessionLeadershipDetails: true,
+    });
 
     assert.notOk(currentURL().includes('sessionManageLeadership=true'));
     assert.ok(page.details.leadershipExpanded.leadershipList.isVisible);

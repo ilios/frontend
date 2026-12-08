@@ -1,4 +1,4 @@
-import { array,fn, uniqueId } from '@ember/helper';
+import { array, fn, uniqueId } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
@@ -171,7 +171,7 @@ export default class MeshManagerComponent extends Component {
               value={{this.query}}
               placeholder={{t "general.search"}}
               {{on "input" this.update}}
-              {{onKey 'Escape' this.clear event='keyup'}}
+              {{onKey "Escape" this.clear event="keyup"}}
             />
           </div>
         {{/if}}

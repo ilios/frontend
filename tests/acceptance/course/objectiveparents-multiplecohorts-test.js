@@ -1,4 +1,4 @@
-import { setupApplicationTest,setupAuthentication } from 'frontend/tests/helpers';
+import { setupApplicationTest, setupAuthentication } from 'frontend/tests/helpers';
 import page from 'frontend/tests/pages/course';
 import { module, test } from 'qunit';
 

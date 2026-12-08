@@ -1,7 +1,7 @@
 import { currentURL } from '@ember/test-helpers';
 import { setupApplicationTest, setupAuthentication, takeScreenshot } from 'frontend/tests/helpers';
 import page from 'frontend/tests/pages/program-year';
-import { module,test } from 'qunit';
+import { module, test } from 'qunit';
 
 module('Acceptance | Program Year - Cohort members', function (hooks) {
   setupApplicationTest(hooks);

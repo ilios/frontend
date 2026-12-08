@@ -3,7 +3,7 @@ import { render } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import Curriculum from 'frontend/components/reports/curriculum';
 import noop from 'frontend/helpers/noop';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { buildSchoolsFromData } from 'frontend/tests/helpers/curriculum-report';
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/reports/curriculum';

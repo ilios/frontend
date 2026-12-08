@@ -1,7 +1,7 @@
 import { singularize } from 'ember-inflector';
 import { HttpResponse } from 'msw';
 
-import { db, getRelatedRecord, modelsWithStringIds,validateRecordData } from '../db.js';
+import { db, getRelatedRecord, modelsWithStringIds, validateRecordData } from '../db.js';
 import { getIdentityManager } from '../utils/identity-managers.js';
 
 async function extractRelationshipsInUpdate(modelName, data, attrs) {
@@ -56,4 +56,4 @@ async function createFromPostData(modelName, data) {
   return await db[modelName].create(attrs);
 }
 
-export { createFromPostData,extractRelationshipsInUpdate };
+export { createFromPostData, extractRelationshipsInUpdate };

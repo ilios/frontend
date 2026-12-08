@@ -1,6 +1,6 @@
 import { on } from '@ember/modifier';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
-import { faCaretDown,faCaretRight, faIndent, faList } from '@fortawesome/free-solid-svg-icons';
+import { faCaretDown, faCaretRight, faIndent, faList } from '@fortawesome/free-solid-svg-icons';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import t from 'ember-intl/helpers/t';

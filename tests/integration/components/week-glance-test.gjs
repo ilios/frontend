@@ -1,5 +1,5 @@
 import Service from '@ember/service';
-import { click,render, settled } from '@ember/test-helpers';
+import { click, render, settled } from '@ember/test-helpers';
 import { a11yAudit } from 'ember-a11y-testing/test-support';
 import formatDate from 'ember-intl/helpers/format-date';
 import { setLocale, setupIntl } from 'ember-intl/test-support';

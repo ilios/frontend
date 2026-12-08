@@ -1,4 +1,4 @@
-import Model, { attr,belongsTo } from '@ember-data/model';
+import Model, { attr, belongsTo } from '@ember-data/model';
 
 export default class CurriculumInventorySequence extends Model {
   @attr('string')

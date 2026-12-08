@@ -1,6 +1,6 @@
 import { render } from '@ember/test-helpers';
 import UnassignedStudentsSummary from 'frontend/components/unassigned-students-summary';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { formatJsonApi } from 'frontend/tests/msw/utils/json-api-formatter.js';
 import { component } from 'frontend/tests/pages/components/unassigned-students-summary';

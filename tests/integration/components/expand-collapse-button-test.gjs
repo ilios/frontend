@@ -1,4 +1,4 @@
-import { click,render } from '@ember/test-helpers';
+import { click, render } from '@ember/test-helpers';
 import ExpandCollapseButton from 'frontend/components/expand-collapse-button';
 import { setupRenderingTest } from 'frontend/tests/helpers';
 import { module, test } from 'qunit';

@@ -1,5 +1,5 @@
 import { currentURL } from '@ember/test-helpers';
-import { setupApplicationTest,setupAuthentication } from 'frontend/tests/helpers';
+import { setupApplicationTest, setupAuthentication } from 'frontend/tests/helpers';
 import page from 'frontend/tests/pages/components/course/publish-all-sessions';
 import { module, test } from 'qunit';
 

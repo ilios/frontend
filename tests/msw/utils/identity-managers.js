@@ -15,4 +15,4 @@ function resetIdentityManagers() {
   identityManagers.forEach((idm) => idm.reset());
 }
 
-export { getIdentityManager,resetIdentityManagers };
+export { getIdentityManager, resetIdentityManagers };

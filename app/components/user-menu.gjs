@@ -1,9 +1,9 @@
-import { hash,uniqueId } from '@ember/helper';
+import { hash, uniqueId } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
-import { faCaretDown,faCaretRight, faUser } from '@fortawesome/free-solid-svg-icons';
+import { faCaretDown, faCaretRight, faUser } from '@fortawesome/free-solid-svg-icons';
 import Component from '@glimmer/component';
 import { cached, tracked } from '@glimmer/tracking';
 import { TrackedAsyncData } from 'ember-async-data';

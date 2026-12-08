@@ -1,6 +1,6 @@
 import { render } from '@ember/test-helpers';
 import ProgramYear from 'frontend/components/reports/subject/program-year';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/reports/subject/program-year';
 import { module, test } from 'qunit';

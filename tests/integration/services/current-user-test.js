@@ -1,9 +1,9 @@
 import { authenticateSession, invalidateSession } from 'ember-simple-auth/test-support';
-import { jwtEncode,setupTest } from 'frontend/tests/helpers';
+import { jwtEncode, setupTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { formatJsonApi } from 'frontend/tests/msw/utils/json-api-formatter.js';
 import { mapBy } from 'frontend/utils/array-helpers';
-import { module, skip,test } from 'qunit';
+import { module, skip, test } from 'qunit';
 
 module('Integration | Service | Current User', function (hooks) {
   setupTest(hooks);

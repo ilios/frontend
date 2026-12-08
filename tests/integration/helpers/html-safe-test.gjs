@@ -1,5 +1,5 @@
 import { htmlSafe } from '@ember/template';
-import { find,render } from '@ember/test-helpers';
+import { find, render } from '@ember/test-helpers';
 import { setupRenderingTest } from 'ember-qunit';
 import htmlSafe0 from 'frontend/helpers/html-safe';
 import { module, test } from 'qunit';

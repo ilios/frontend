@@ -1,4 +1,4 @@
-import { concat,fn, get } from '@ember/helper';
+import { concat, fn, get } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action, set } from '@ember/object';
 import { service } from '@ember/service';

@@ -9,7 +9,7 @@ import {
   uniqueById,
   uniqueValues,
 } from 'frontend/utils/array-helpers';
-import { module, skip,test } from 'qunit';
+import { module, skip, test } from 'qunit';
 
 function getDogs() {
   return [

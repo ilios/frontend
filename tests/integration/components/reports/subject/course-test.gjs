@@ -1,6 +1,6 @@
 import { click, render } from '@ember/test-helpers';
 import Course from 'frontend/components/reports/subject/course';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/reports/subject/course';
 import { module, test } from 'qunit';

@@ -5,7 +5,7 @@ import { freezeDateAt, setupRenderingTest, unfreezeDate } from 'frontend/tests/h
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/offering-form';
 import { DateTime } from 'luxon';
-import { module, skip,test } from 'qunit';
+import { module, skip, test } from 'qunit';
 
 module('Integration | Component | offering form', function (hooks) {
   setupRenderingTest(hooks);

@@ -8,7 +8,7 @@ import { task } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
 import set from 'ember-set-helper/helpers/set';
-import { and,eq, not } from 'ember-truth-helpers';
+import { and, eq, not } from 'ember-truth-helpers';
 import isEmpty from 'ember-truth-helpers/helpers/is-empty';
 import DownloadDropdown from 'frontend/components/download-dropdown';
 

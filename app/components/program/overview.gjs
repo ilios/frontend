@@ -1,4 +1,4 @@
-import { array,concat } from '@ember/helper';
+import { array, concat } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';

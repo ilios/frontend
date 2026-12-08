@@ -2,7 +2,7 @@ import { camelize } from '@ember/string';
 import { Collection } from '@msw/data';
 import { z } from 'zod';
 
-import { relationships,schemas } from './models.js';
+import { relationships, schemas } from './models.js';
 
 // Almost all of our models has numeric IDs, except MeSH related data points.
 // We'll need to distinguish between those and the rest when creating IDs for our mock models.

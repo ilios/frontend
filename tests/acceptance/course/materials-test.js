@@ -1,8 +1,8 @@
 import { currentURL } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
-import { setupApplicationTest,setupAuthentication } from 'frontend/tests/helpers';
+import { setupApplicationTest, setupAuthentication } from 'frontend/tests/helpers';
 import page from 'frontend/tests/pages/course-materials';
-import {DateTime} from "luxon";
+import { DateTime } from 'luxon';
 import { module, test } from 'qunit';
 module('Acceptance | Course - Materials', function (hooks) {
   setupApplicationTest(hooks);
@@ -40,14 +40,32 @@ module('Acceptance | Course - Materials', function (hooks) {
       citation: 'citationtext',
     });
 
-    await this.server.create('course-learning-material', { course: this.course, learningMaterial: lm1 });
-    await this.server.create('course-learning-material', { course: this.course, learningMaterial: lm2 });
-    await this.server.create('course-learning-material', { course: this.course, learningMaterial: lm3 });
+    await this.server.create('course-learning-material', {
+      course: this.course,
+      learningMaterial: lm1,
+    });
+    await this.server.create('course-learning-material', {
+      course: this.course,
+      learningMaterial: lm2,
+    });
+    await this.server.create('course-learning-material', {
+      course: this.course,
+      learningMaterial: lm3,
+    });
 
     const sessions = await this.server.createList('session', 3, { course: this.course });
-    await this.server.create('session-learning-material', { session: sessions[0], learningMaterial: lm1 });
-    await this.server.create('session-learning-material', { session: sessions[1], learningMaterial: lm2 });
-    await this.server.create('session-learning-material', { session: sessions[2], learningMaterial: lm3 });
+    await this.server.create('session-learning-material', {
+      session: sessions[0],
+      learningMaterial: lm1,
+    });
+    await this.server.create('session-learning-material', {
+      session: sessions[1],
+      learningMaterial: lm2,
+    });
+    await this.server.create('session-learning-material', {
+      session: sessions[2],
+      learningMaterial: lm3,
+    });
 
     await this.server.create('offering', {
       session: sessions[2],
@@ -221,7 +239,9 @@ module('Acceptance | Course - Materials', function (hooks) {
 
     await page.materials.sortSessionsBy.firstOffering();
 
-    assert.ok(currentURL().includes(`sessionSort=${encodeURIComponent('session.firstOfferingDate:desc')}`));
+    assert.ok(
+      currentURL().includes(`sessionSort=${encodeURIComponent('session.firstOfferingDate:desc')}`),
+    );
     assert.strictEqual(page.materials.sessions[0].firstOffering, '07/10/2027');
     assert.strictEqual(page.materials.sessions[1].firstOffering, '05/01/2027');
     assert.strictEqual(page.materials.sessions[2].firstOffering, 'None');

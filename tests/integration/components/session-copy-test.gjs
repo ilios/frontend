@@ -1,5 +1,5 @@
 import Service from '@ember/service';
-import { click, fillIn,find, render } from '@ember/test-helpers';
+import { click, fillIn, find, render } from '@ember/test-helpers';
 import SessionCopy from 'frontend/components/session-copy';
 import { setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';

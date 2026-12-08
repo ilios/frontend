@@ -1,4 +1,4 @@
-import { click,render } from '@ember/test-helpers';
+import { click, render } from '@ember/test-helpers';
 import ErrorDisplay from 'frontend/components/error-display';
 import noop from 'frontend/helpers/noop';
 import {

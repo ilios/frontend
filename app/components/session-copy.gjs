@@ -1,4 +1,4 @@
-import { get,uniqueId } from '@ember/helper';
+import { get, uniqueId } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { LinkTo } from '@ember/routing';
@@ -10,7 +10,7 @@ import { task, timeout } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
 import add from 'ember-math-helpers/helpers/add';
-import { isEqual, not,or } from 'ember-truth-helpers';
+import { isEqual, not, or } from 'ember-truth-helpers';
 import { DateTime } from 'luxon';
 import { filter } from 'rsvp';
 

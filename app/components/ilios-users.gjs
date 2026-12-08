@@ -6,7 +6,7 @@ import { ensureSafeComponent } from '@embroider/util';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
 import { faMinus } from '@fortawesome/free-solid-svg-icons';
 import Component from '@glimmer/component';
-import { cached,tracked } from '@glimmer/tracking';
+import { cached, tracked } from '@glimmer/tracking';
 import { TrackedAsyncData } from 'ember-async-data';
 import load from 'ember-async-data/helpers/load';
 import { task, timeout } from 'ember-concurrency';

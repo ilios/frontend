@@ -3,7 +3,7 @@ import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { capitalize } from '@ember/string';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
-import { faBan,faCaretDown, faCheck } from '@fortawesome/free-solid-svg-icons';
+import { faBan, faCaretDown, faCheck } from '@fortawesome/free-solid-svg-icons';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';

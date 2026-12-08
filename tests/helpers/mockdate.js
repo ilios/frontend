@@ -3,7 +3,7 @@
  */
 import { trySet } from '@ember/object';
 import { _backburner } from '@ember/runloop';
-import { reset,set } from 'mockdate';
+import { reset, set } from 'mockdate';
 
 const originalDate = Date;
 const originalPlatformNow = _backburner._platform.now;

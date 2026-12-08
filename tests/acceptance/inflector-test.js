@@ -1,4 +1,4 @@
-import { pluralize,singularize } from 'ember-inflector';
+import { pluralize, singularize } from 'ember-inflector';
 import { setupApplicationTest } from 'frontend/tests/helpers';
 import { module, test } from 'qunit';
 
