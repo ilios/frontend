@@ -14,12 +14,12 @@ export default class DownloadDropdownComponent extends Component {
   @tracked showTooltip = false;
 
   popperOptions = {
-    placement: 'right',
+    placement: 'left',
     modifiers: [
       {
         name: 'flip',
         options: {
-          fallbackPlacements: ['bottom'],
+          fallbackPlacements: ['right', 'bottom'],
         },
       },
     ],
