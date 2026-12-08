@@ -1,6 +1,6 @@
 import { render } from '@ember/test-helpers';
 import DetailCohorts from 'frontend/components/detail-cohorts';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/detail-cohorts';
 import { module, test } from 'qunit';

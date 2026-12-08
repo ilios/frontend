@@ -2,7 +2,7 @@ import Service from '@ember/service';
 import { render } from '@ember/test-helpers';
 import { tracked } from '@glimmer/tracking';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
-import { setLocale,setupIntl } from 'ember-intl/test-support';
+import { setLocale, setupIntl } from 'ember-intl/test-support';
 import LocaleChooser from 'frontend/components/user-profile/locale-chooser';
 import { setupRenderingTest, takeComponentScreenshot } from 'frontend/tests/helpers';
 import component from 'frontend/tests/pages/components/user-profile/locale-chooser';

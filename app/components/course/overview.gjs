@@ -1,4 +1,4 @@
-import { concat,fn, hash, uniqueId } from '@ember/helper';
+import { concat, fn, hash, uniqueId } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { LinkTo } from '@ember/routing';
@@ -16,7 +16,7 @@ import set from 'ember-set-helper/helpers/set';
 import { eq } from 'ember-truth-helpers';
 import isEmpty from 'ember-truth-helpers/helpers/is-empty';
 import { DateTime } from 'luxon';
-import { date,string } from 'yup';
+import { date, string } from 'yup';
 
 import YupValidations from '../../classes/yup-validations';
 import pick from '../../helpers/pick';

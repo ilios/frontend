@@ -1,5 +1,5 @@
 import { currentRouteName, currentURL } from '@ember/test-helpers';
-import { setupApplicationTest, setupAuthentication,takeScreenshot } from 'frontend/tests/helpers';
+import { setupApplicationTest, setupAuthentication, takeScreenshot } from 'frontend/tests/helpers';
 import { graphQL } from 'frontend/tests/helpers/curriculum-report';
 import page from 'frontend/tests/pages/reports';
 import currentAcademicYear from 'frontend/utils/current-academic-year';

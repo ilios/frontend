@@ -1,5 +1,5 @@
-import {currentURL} from "@ember/test-helpers";
-import { setupApplicationTest,setupAuthentication } from 'frontend/tests/helpers';
+import { currentURL } from '@ember/test-helpers';
+import { setupApplicationTest, setupAuthentication } from 'frontend/tests/helpers';
 import page from 'frontend/tests/pages/course';
 import { module, test } from 'qunit';
 
@@ -85,7 +85,7 @@ module('Acceptance | Course - Terms', function (hooks) {
     assert.ok(page.details.taxonomies.manager.availableTerms[1].notSelected);
   });
 
-  test('toggle between collapsed and expanded view modes', async function(assert) {
+  test('toggle between collapsed and expanded view modes', async function (assert) {
     await page.visit({ courseId: this.course.id, details: true });
 
     assert.notOk(currentURL().includes('courseTaxonomyDetails=true'));
@@ -104,7 +104,6 @@ module('Acceptance | Course - Terms', function (hooks) {
     assert.ok(page.details.collapsedTaxonomies.isVisible);
     assert.notOk(page.details.taxonomies.isVisible);
   });
-
 
   test('save term changes', async function (assert) {
     await page.visit({

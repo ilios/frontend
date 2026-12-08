@@ -2,7 +2,7 @@ import {
   relationships as aamcMethodRelationships,
   schema as aamcMethod,
 } from './models/aamc-method.js';
-import { relationships as aamcPcrsRelationships,schema as aamcPcrs } from './models/aamc-pcrs.js';
+import { relationships as aamcPcrsRelationships, schema as aamcPcrs } from './models/aamc-pcrs.js';
 import {
   relationships as aamcResourceTypeRelationships,
   schema as aamcResourceType,
@@ -19,12 +19,12 @@ import {
   relationships as authenticationRelationships,
   schema as authentication,
 } from './models/authentication.js';
-import { relationships as cohortRelationships,schema as cohort } from './models/cohort.js';
+import { relationships as cohortRelationships, schema as cohort } from './models/cohort.js';
 import {
   relationships as competencyRelationships,
   schema as competency,
 } from './models/competency.js';
-import { relationships as courseRelationships,schema as course } from './models/course.js';
+import { relationships as courseRelationships, schema as course } from './models/course.js';
 import {
   relationships as courseClerkshipTypeRelationships,
   schema as courseClerkshipType,
@@ -105,14 +105,14 @@ import {
   relationships as meshQualifierRelationships,
   schema as meshQualifier,
 } from './models/mesh-qualifier.js';
-import { relationships as meshTermRelationships,schema as meshTerm } from './models/mesh-term.js';
-import { relationships as meshTreeRelationships,schema as meshTree } from './models/mesh-tree.js';
-import { relationships as offeringRelationships,schema as offering } from './models/offering.js';
+import { relationships as meshTermRelationships, schema as meshTerm } from './models/mesh-term.js';
+import { relationships as meshTreeRelationships, schema as meshTree } from './models/mesh-tree.js';
+import { relationships as offeringRelationships, schema as offering } from './models/offering.js';
 import {
   relationships as pendingUserUpdateRelationships,
   schema as pendingUserUpdate,
 } from './models/pending-user-update.js';
-import { relationships as programRelationships,schema as program } from './models/program.js';
+import { relationships as programRelationships, schema as program } from './models/program.js';
 import {
   relationships as programYearRelationships,
   schema as programYear,
@@ -121,8 +121,8 @@ import {
   relationships as programYearObjectiveRelationships,
   schema as programYearObjective,
 } from './models/program-year-objective.js';
-import { relationships as reportRelationships,schema as report } from './models/report.js';
-import { relationships as schoolRelationships,schema as school } from './models/school.js';
+import { relationships as reportRelationships, schema as report } from './models/report.js';
+import { relationships as schoolRelationships, schema as school } from './models/school.js';
 import {
   relationships as schoolConfigRelationships,
   schema as schoolConfig,
@@ -131,7 +131,7 @@ import {
   relationships as schooleventRelationships,
   schema as schoolevent,
 } from './models/schoolevent.js';
-import { relationships as sessionRelationships,schema as session } from './models/session.js';
+import { relationships as sessionRelationships, schema as session } from './models/session.js';
 import {
   relationships as sessionLearningMaterialRelationships,
   schema as sessionLearningMaterial,
@@ -144,9 +144,9 @@ import {
   relationships as sessionTypeRelationships,
   schema as sessionType,
 } from './models/session-type.js';
-import { relationships as termRelationships,schema as term } from './models/term.js';
-import { relationships as userRelationships,schema as user } from './models/user.js';
-import { relationships as userRoleRelationships,schema as userRole } from './models/user-role.js';
+import { relationships as termRelationships, schema as term } from './models/term.js';
+import { relationships as userRelationships, schema as user } from './models/user.js';
+import { relationships as userRoleRelationships, schema as userRole } from './models/user-role.js';
 import {
   relationships as userSessionMaterialStatusRelationships,
   schema as userSessionMaterialStatus,
@@ -266,4 +266,4 @@ const relationships = {
   vocabulary: vocabularyRelationships,
 };
 
-export { relationships,schemas };
+export { relationships, schemas };

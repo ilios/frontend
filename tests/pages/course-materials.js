@@ -1,4 +1,4 @@
-import {attribute, create, visitable} from 'ember-cli-page-object';
+import { attribute, create, visitable } from 'ember-cli-page-object';
 
 import materials from './components/course/materials';
 import summaryHeader from './components/course/summary-header';

@@ -1,5 +1,5 @@
 import { currentURL } from '@ember/test-helpers';
-import { setupApplicationTest,setupAuthentication } from 'frontend/tests/helpers';
+import { setupApplicationTest, setupAuthentication } from 'frontend/tests/helpers';
 import page from 'frontend/tests/pages/session';
 import { module, test } from 'qunit';
 
@@ -85,7 +85,7 @@ module('Acceptance | Session - Terms', function (hooks) {
     await page.details.taxonomies.cancel();
   });
 
-  test('toggle between collapsed and expanded view modes', async function(assert) {
+  test('toggle between collapsed and expanded view modes', async function (assert) {
     await page.visit({ courseId: this.course.id, sessionId: this.session.id });
 
     assert.notOk(currentURL().includes('sessionTaxonomyDetails=true'));

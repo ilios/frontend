@@ -1,4 +1,4 @@
-import {currentURL} from "@ember/test-helpers";
+import { currentURL } from '@ember/test-helpers';
 import { setupApplicationTest, setupAuthentication, takeScreenshot } from 'frontend/tests/helpers';
 import page from 'frontend/tests/pages/course';
 import { module, test } from 'qunit';
@@ -58,7 +58,7 @@ module('Acceptance | Course - Competencies', function (hooks) {
     assert.strictEqual(page.details.collapsedCompetencies.competencies[0].count, '1');
   });
 
-  test('toggle between collapsed and expanded view modes', async function(assert) {
+  test('toggle between collapsed and expanded view modes', async function (assert) {
     await page.visit({ courseId: this.course.id, details: true });
 
     assert.notOk(currentURL().includes('courseCompetencyDetails=true'));

@@ -1,6 +1,6 @@
 import { click, render } from '@ember/test-helpers';
 import Session from 'frontend/components/reports/subject/session';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/reports/subject/session';
 import { component as headerComponent } from 'frontend/tests/pages/components/reports/subject-header';

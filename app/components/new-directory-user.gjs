@@ -1,4 +1,4 @@
-import { fn,uniqueId } from '@ember/helper';
+import { fn, uniqueId } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { LinkTo } from '@ember/routing';
@@ -13,7 +13,7 @@ import { task, timeout } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
 import set from 'ember-set-helper/helpers/set';
-import { and,eq, not, notEq } from 'ember-truth-helpers';
+import { and, eq, not, notEq } from 'ember-truth-helpers';
 import { DateTime } from 'luxon';
 import { filter } from 'rsvp';
 import { string } from 'yup';

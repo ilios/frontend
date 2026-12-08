@@ -2,7 +2,7 @@
 
 import { fn } from '@ember/helper';
 import { on } from '@ember/modifier';
-import { click,render } from '@ember/test-helpers';
+import { click, render } from '@ember/test-helpers';
 import queue from 'frontend/helpers/queue';
 import { setupRenderingTest } from 'frontend/tests/helpers';
 import { module, test } from 'qunit';

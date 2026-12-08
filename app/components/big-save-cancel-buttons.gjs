@@ -1,7 +1,7 @@
 import { assert } from '@ember/debug';
 import { on } from '@ember/modifier';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
-import { faArrowRotateLeft,faCheck, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRotateLeft, faCheck, faSpinner } from '@fortawesome/free-solid-svg-icons';
 import Component from '@glimmer/component';
 import t from 'ember-intl/helpers/t';
 

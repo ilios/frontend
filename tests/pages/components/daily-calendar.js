@@ -1,4 +1,4 @@
-import { attribute, collection, create, isPresent,text } from 'ember-cli-page-object';
+import { attribute, collection, create, isPresent, text } from 'ember-cli-page-object';
 
 import ev from './daily-calendar-event';
 

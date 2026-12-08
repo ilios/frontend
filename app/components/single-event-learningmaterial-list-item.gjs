@@ -1,4 +1,4 @@
-import { concat,uniqueId } from '@ember/helper';
+import { concat, uniqueId } from '@ember/helper';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
 import { faDownload, faSquarePen } from '@fortawesome/free-solid-svg-icons';
 import t from 'ember-intl/helpers/t';

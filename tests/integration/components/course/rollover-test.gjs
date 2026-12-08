@@ -1,5 +1,5 @@
 import Service from '@ember/service';
-import { blur as emberBlur,click, fillIn, find, findAll, render } from '@ember/test-helpers';
+import { blur as emberBlur, click, fillIn, find, findAll, render } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import Rollover from 'frontend/components/course/rollover';
 import noop from 'frontend/helpers/noop';

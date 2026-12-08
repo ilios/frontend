@@ -224,19 +224,19 @@ module('Acceptance | Users', function (hooks) {
     // TODO: flesh out the mock backend route handler to support sorting on the users route. [ST 2026/11/23]
 
     await page.root.userList.header.name.toggle();
-    assert.ok(currentURL().includes(`sortBy=${encodeURIComponent('fullName:desc')}`))
+    assert.ok(currentURL().includes(`sortBy=${encodeURIComponent('fullName:desc')}`));
     await page.root.userList.header.name.toggle();
     assert.notOk(currentURL().includes('sortBy'));
 
     await page.root.userList.header.campusId.toggle();
     assert.ok(currentURL().includes('sortBy=campusId'));
     await page.root.userList.header.campusId.toggle();
-    assert.ok(currentURL().includes(`sortBy=${encodeURIComponent('campusId:desc')}`))
+    assert.ok(currentURL().includes(`sortBy=${encodeURIComponent('campusId:desc')}`));
 
     await page.root.userList.header.email.toggle();
     assert.ok(currentURL().includes('sortBy=email'));
     await page.root.userList.header.email.toggle();
-    assert.ok(currentURL().includes(`sortBy=${encodeURIComponent('email:desc')}`))
+    assert.ok(currentURL().includes(`sortBy=${encodeURIComponent('email:desc')}`));
   });
 
   test('directory search value is tracked in the URL', async function (assert) {

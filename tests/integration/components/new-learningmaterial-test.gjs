@@ -2,7 +2,7 @@ import { array } from '@ember/helper';
 import { render } from '@ember/test-helpers';
 import NewLearningmaterial from 'frontend/components/new-learningmaterial';
 import noop from 'frontend/helpers/noop';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/new-learningmaterial';
 import { module, test } from 'qunit';

@@ -7,7 +7,7 @@ import { setupRenderingTest } from 'frontend/tests/helpers';
 import { graphQL } from 'frontend/tests/helpers/curriculum-report';
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/reports/curriculum/session-objectives';
-import { module, skip,test } from 'qunit';
+import { module, skip, test } from 'qunit';
 
 module('Integration | Component | reports/curriculum/session-objectives', function (hooks) {
   setupRenderingTest(hooks);

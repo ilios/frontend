@@ -6,7 +6,7 @@ import { setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/single-event';
 import { DateTime } from 'luxon';
-import { module, skip,test } from 'qunit';
+import { module, skip, test } from 'qunit';
 
 module('Integration | Component | ilios calendar single event', function (hooks) {
   setupRenderingTest(hooks);

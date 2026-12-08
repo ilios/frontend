@@ -1,5 +1,5 @@
 import { currentURL } from '@ember/test-helpers';
-import { setupApplicationTest, setupAuthentication,takeScreenshot } from 'frontend/tests/helpers';
+import { setupApplicationTest, setupAuthentication, takeScreenshot } from 'frontend/tests/helpers';
 import dashboardPage from 'frontend/tests/pages/dashboard';
 import page from 'frontend/tests/pages/search';
 import currentAcademicYear from 'frontend/utils/current-academic-year';

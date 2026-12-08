@@ -15,7 +15,7 @@ import { TrackedAsyncData } from 'ember-async-data';
 import { task, timeout } from 'ember-concurrency';
 import t from 'ember-intl/helpers/t';
 import set from 'ember-set-helper/helpers/set';
-import { not,or } from 'ember-truth-helpers';
+import { not, or } from 'ember-truth-helpers';
 
 import BigSaveCancelButtons from './big-save-cancel-buttons';
 import UserProfileCohortsDetails from './user-profile-cohorts-details';

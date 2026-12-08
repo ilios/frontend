@@ -2,7 +2,7 @@ import { array } from '@ember/helper';
 import { render, settled } from '@ember/test-helpers';
 import UserProfileCohortsManager from 'frontend/components/user-profile-cohorts-manager';
 import noop from 'frontend/helpers/noop';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { component } from 'frontend/tests/pages/components/user-profile-cohorts-manager';
 import { module, test } from 'qunit';

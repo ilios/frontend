@@ -1,4 +1,4 @@
-import { freezeDateAt, setupTest, unfreezeDate,waitForResource } from 'frontend/tests/helpers';
+import { freezeDateAt, setupTest, unfreezeDate, waitForResource } from 'frontend/tests/helpers';
 import { module, test } from 'qunit';
 
 module('Unit | Model | Course', function (hooks) {

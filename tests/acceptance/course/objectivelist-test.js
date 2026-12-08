@@ -1,4 +1,4 @@
-import { currentURL } from "@ember/test-helpers";
+import { currentURL } from '@ember/test-helpers';
 import { setupApplicationTest, setupAuthentication, takeScreenshot } from 'frontend/tests/helpers';
 import page from 'frontend/tests/pages/course';
 import { module, test } from 'qunit';
@@ -326,7 +326,7 @@ module('Acceptance | Course - Objective List', function (hooks) {
     );
   });
 
-  test('toggle between collapsed and expanded view modes', async function(assert) {
+  test('toggle between collapsed and expanded view modes', async function (assert) {
     const course = await this.server.create('course', {
       year: 2013,
       school: this.school,

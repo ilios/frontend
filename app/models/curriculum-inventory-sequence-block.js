@@ -1,4 +1,4 @@
-import Model, { attr,belongsTo, hasMany } from '@ember-data/model';
+import Model, { attr, belongsTo, hasMany } from '@ember-data/model';
 
 export default class CurriculumInventorySequenceBlock extends Model {
   @attr('string')

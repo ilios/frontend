@@ -1,4 +1,4 @@
-import { fn,uniqueId } from '@ember/helper';
+import { fn, uniqueId } from '@ember/helper';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';

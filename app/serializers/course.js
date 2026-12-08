@@ -1,4 +1,4 @@
-import { jsonApiUtcNormalizeDate,jsonApiUtcSerializeDate } from '../utils/json-api-utc-date';
+import { jsonApiUtcNormalizeDate, jsonApiUtcSerializeDate } from '../utils/json-api-utc-date';
 import ApplicationSerializer from './application';
 
 export default class CourseSerializer extends ApplicationSerializer {

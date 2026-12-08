@@ -1,7 +1,7 @@
 import { render, waitFor } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import UserMenu from 'frontend/components/user-menu';
-import { setupAuthentication,setupRenderingTest } from 'frontend/tests/helpers';
+import { setupAuthentication, setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import component from 'frontend/tests/pages/components/user-menu';
 import { module, test } from 'qunit';

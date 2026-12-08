@@ -50,14 +50,12 @@ export default class CourseSummaryHeaderComponent extends Component {
           {{#if this.canRollover}}
             <LinkTo
               @route="course.rollover"
-              @model={{@course}} class="rollover"
+              @model={{@course}}
+              class="rollover"
               title={{t "general.courseRollover"}}
               data-test-rollover
             >
-              <FaIcon
-                @icon={{faShuffle}}
-                @fixedWidth={{true}}
-              />
+              <FaIcon @icon={{faShuffle}} @fixedWidth={{true}} />
             </LinkTo>
           {{/if}}
         </div>

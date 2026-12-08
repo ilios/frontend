@@ -1,5 +1,5 @@
 import { capitalize } from '@ember/string';
-import { click, find,render } from '@ember/test-helpers';
+import { click, find, render } from '@ember/test-helpers';
 import LearningMaterialsSortManager from 'frontend/components/learning-materials-sort-manager';
 import noop from 'frontend/helpers/noop';
 import { setupRenderingTest } from 'frontend/tests/helpers';

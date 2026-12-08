@@ -1,4 +1,4 @@
-import { get, hash,uniqueId } from '@ember/helper';
+import { get, hash, uniqueId } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { LinkTo } from '@ember/routing';
 import { service } from '@ember/service';

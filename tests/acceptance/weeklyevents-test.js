@@ -1,4 +1,4 @@
-import { currentURL } from "@ember/test-helpers";
+import { currentURL } from '@ember/test-helpers';
 import {
   freezeDateAt,
   setupApplicationTest,

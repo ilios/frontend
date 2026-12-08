@@ -1,4 +1,4 @@
-import { find,render } from '@ember/test-helpers';
+import { find, render } from '@ember/test-helpers';
 import datePicker from 'frontend/modifiers/date-picker';
 import { setupRenderingTest } from 'frontend/tests/helpers';
 import { DateTime } from 'luxon';

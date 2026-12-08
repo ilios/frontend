@@ -5,7 +5,7 @@ import LearningMaterialUploader from 'frontend/components/learning-material-uplo
 import noop from 'frontend/helpers/noop';
 import { setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
-import { module, skip,test } from 'qunit';
+import { module, skip, test } from 'qunit';
 
 module('Integration | Component | learning-material-uploader', function (hooks) {
   setupRenderingTest(hooks);

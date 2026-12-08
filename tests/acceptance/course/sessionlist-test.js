@@ -390,7 +390,7 @@ module('Acceptance | Course - Session List', function (hooks) {
     assert.strictEqual(sessions[0].row.title, 'session 0');
     assert.strictEqual(sessions[1].row.title, 'session 1');
     assert.strictEqual(sessions[2].row.title, 'session 2');
-    assert.strictEqual(sessions[3].row.title, 'session3\\')
+    assert.strictEqual(sessions[3].row.title, 'session3\\');
 
     await page.courseSessions.filter('ess');
 
@@ -399,7 +399,7 @@ module('Acceptance | Course - Session List', function (hooks) {
     assert.strictEqual(sessions[0].row.title, 'session 0');
     assert.strictEqual(sessions[1].row.title, 'session 1');
     assert.strictEqual(sessions[2].row.title, 'session 2');
-    assert.strictEqual(sessions[3].row.title, 'session3\\')
+    assert.strictEqual(sessions[3].row.title, 'session3\\');
 
     await page.courseSessions.filter('session3');
 
@@ -414,7 +414,7 @@ module('Acceptance | Course - Session List', function (hooks) {
     assert.strictEqual(sessions[0].row.title, 'session 0');
     assert.strictEqual(sessions[1].row.title, 'session 1');
     assert.strictEqual(sessions[2].row.title, 'session 2');
-    assert.strictEqual(sessions[3].row.title, 'session3\\')
+    assert.strictEqual(sessions[3].row.title, 'session3\\');
   });
 
   test('title filter escapes regex', async function (assert) {

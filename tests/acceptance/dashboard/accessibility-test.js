@@ -1,4 +1,4 @@
-import { currentURL,visit } from '@ember/test-helpers';
+import { currentURL, visit } from '@ember/test-helpers';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import { setupApplicationTest, setupAuthentication } from 'frontend/tests/helpers';
 import { module, test } from 'qunit';

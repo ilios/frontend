@@ -10,7 +10,6 @@ const definition = {
   createNew: clickable('[data-test-actions] [data-test-expand-collapse-button] button'),
   newObjective,
   objectiveList,
-
 };
 
 export default definition;

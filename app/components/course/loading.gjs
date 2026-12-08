@@ -1,5 +1,5 @@
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
-import { faPlus,faSquarePlus } from '@fortawesome/free-solid-svg-icons';
+import { faPlus, faSquarePlus } from '@fortawesome/free-solid-svg-icons';
 import t from 'ember-intl/helpers/t';
 
 import animateLoading from '../../modifiers/animate-loading';

@@ -2,7 +2,7 @@
 
 import { fn } from '@ember/helper';
 import { on } from '@ember/modifier';
-import { click,render } from '@ember/test-helpers';
+import { click, render } from '@ember/test-helpers';
 import optional from 'frontend/helpers/optional';
 import pipe from 'frontend/helpers/pipe';
 import { setupRenderingTest } from 'frontend/tests/helpers';

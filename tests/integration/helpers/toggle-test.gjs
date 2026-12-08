@@ -1,7 +1,7 @@
 // taken from Ember Composable Helpers (https://github.com/DockYard/ember-composable-helpers), then modified.
 
 import { on } from '@ember/modifier';
-import { click,render } from '@ember/test-helpers';
+import { click, render } from '@ember/test-helpers';
 import t from 'ember-intl/helpers/t';
 import toggle from 'frontend/helpers/toggle';
 import { setupRenderingTest } from 'frontend/tests/helpers';

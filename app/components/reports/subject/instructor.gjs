@@ -7,7 +7,7 @@ import { TrackedAsyncData } from 'ember-async-data';
 import { pluralize } from 'ember-inflector';
 import t from 'ember-intl/helpers/t';
 
-import { chunk, sortBy,uniqueById } from '../../../utils/array-helpers';
+import { chunk, sortBy, uniqueById } from '../../../utils/array-helpers';
 import LoadingSpinner from '../../loading-spinner';
 import SubjectDownload from '../subject-download';
 import SubjectHeader from '../subject-header';

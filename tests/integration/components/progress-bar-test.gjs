@@ -1,4 +1,4 @@
-import { find,render } from '@ember/test-helpers';
+import { find, render } from '@ember/test-helpers';
 import ProgressBar from 'frontend/components/progress-bar';
 import { setupRenderingTest } from 'frontend/tests/helpers';
 import { module, test } from 'qunit';

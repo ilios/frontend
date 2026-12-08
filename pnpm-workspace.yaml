@@ -11,4 +11,4 @@ allowBuilds:
   msw: true
   sharp: true
 overrides:
-  'ember-concurrency@5.3.0>@babel/helper-plugin-utils': '7.29.7'
+  "ember-concurrency@5.3.0>@babel/helper-plugin-utils": "7.29.7"

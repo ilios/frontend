@@ -1,7 +1,7 @@
 // taken from Ember Composable Helpers (https://github.com/DockYard/ember-composable-helpers), then modified.
 
 import { on } from '@ember/modifier';
-import { click,render } from '@ember/test-helpers';
+import { click, render } from '@ember/test-helpers';
 import noop from 'frontend/helpers/noop';
 import { setupRenderingTest } from 'frontend/tests/helpers';
 import { module, test } from 'qunit';

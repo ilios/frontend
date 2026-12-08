@@ -1,6 +1,6 @@
 import EmberObject from '@ember/object';
 import Service from '@ember/service';
-import { click,render } from '@ember/test-helpers';
+import { click, render } from '@ember/test-helpers';
 import UserProfileCalendar from 'frontend/components/user-profile-calendar';
 import { setupRenderingTest } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';

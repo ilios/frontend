@@ -1,9 +1,4 @@
-import {
-  clickable,
-  create,
-  fillable,
-  value,
-} from 'ember-cli-page-object';
+import { clickable, create, fillable, value } from 'ember-cli-page-object';
 import newDirectoryUserForm from 'frontend/tests/pages/components/new-directory-user';
 import newUserForm from 'frontend/tests/pages/components/new-user';
 import pagedlistControls from 'frontend/tests/pages/components/pagedlist-controls';
