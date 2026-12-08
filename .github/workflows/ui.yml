@@ -4,7 +4,7 @@ permissions:
   contents: read
 
 on:
-  pull_request:
+  pull_request: {}
 
 concurrency:
   group: ui-${{ github.head_ref || github.ref }}
