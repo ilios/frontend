@@ -4,7 +4,7 @@ import { action } from '@ember/object';
 import { LinkTo } from '@ember/routing';
 import { service } from '@ember/service';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
-import { faSquareUpRight } from '@fortawesome/free-solid-svg-icons';
+import { faListCheck, faSquareUpRight } from '@fortawesome/free-solid-svg-icons';
 import Component from '@glimmer/component';
 import { cached, tracked } from '@glimmer/tracking';
 import { TrackedAsyncData } from 'ember-async-data';
@@ -189,10 +189,17 @@ export default class CourseSessionsComponent extends Component {
             />
           {{/if}}
           {{#if (and @canUpdateCourse (gt this.sessionsCount 0))}}
-            <LinkTo @route="course.publishall" @model={{@course}} data-test-publish-all>
-              <button type="button">
+            <LinkTo
+              @route="course.publishall"
+              @model={{@course}}
+              class="button-link"
+              title={{t "general.publicationReview"}}
+              data-test-publish-all
+            >
+              <FaIcon @icon={{faListCheck}} @fixedWidth={{true}} />
+              <span class="hide-from-phone-screen">
                 {{t "general.publicationReview"}}
-              </button>
+              </span>
             </LinkTo>
           {{/if}}
         </div>

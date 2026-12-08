@@ -1,5 +1,6 @@
+import { LinkTo } from '@ember/routing';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
-import { faPlus,faSquarePlus } from '@fortawesome/free-solid-svg-icons';
+import { faListCheck, faPlus, faSquarePlus } from '@fortawesome/free-solid-svg-icons';
 import t from 'ember-intl/helpers/t';
 
 import animateLoading from '../../modifiers/animate-loading';
@@ -63,9 +64,12 @@ import BackToCourses from './back-to-courses';
           <button type="button" class="loading-text" disabled>
             <FaIcon @icon={{faPlus}} />
           </button>
-          <button type="button" class="loading-text" disabled>
-            {{t "general.publicationReview"}}
-          </button>
+          <LinkTo @route="course.publishall" @model={{@course}} class="button-link loading-text">
+            <FaIcon @icon={{faListCheck}} @fixedWidth={{true}} />
+            <span class="hide-from-phone-screen">
+              {{t "general.publicationReview"}}
+            </span>
+          </LinkTo>
         </div>
       </div>
       <section>
