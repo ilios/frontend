@@ -135,6 +135,7 @@
     "eslint-plugin-n": "^17.24.0",
     "eslint-plugin-qunit": "^8.2.6",
     "eslint-plugin-simple-import-sort": "^14.0.0",
+    "eslint-plugin-yml": "^3.10.1",
     "file-saver": "^2.0.5",
     "flatpickr": "^4.6.13",
     "globals": "^16.5.0",
