@@ -36,6 +36,12 @@ export default class IcsFeedComponent extends Component {
           fallbackPlacements: ['bottom'],
         },
       },
+      {
+        name: 'offset',
+        options: {
+          offset: [0, 11],
+        },
+      },
     ],
   };
 
