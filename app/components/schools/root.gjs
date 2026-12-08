@@ -10,6 +10,7 @@ import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
+import onKey from 'ember-keyboard/modifiers/on-key';
 import set from 'ember-set-helper/helpers/set';
 import { string } from 'yup';
 
@@ -68,20 +69,6 @@ export default class SchoolsRootComponent extends Component {
     this.showNewSchoolForm = false;
   });
 
-  saveOrCancel = task({ drop: true }, async (event) => {
-    const keyCode = event.keyCode;
-    const target = event.target;
-
-    if ('text' !== target.type) {
-      return;
-    }
-
-    if (13 === keyCode) {
-      await this.save.perform();
-    } else if (27 === keyCode) {
-      this.closeNewSchoolForm();
-    }
-  });
   <template>
     {{#let (uniqueId) as |templateId|}}
       <section class="schools-root main-section" data-test-schools-root ...attributes>
@@ -118,7 +105,8 @@ export default class SchoolsRootComponent extends Component {
                     value={{this.title}}
                     placeholder={{t "general.schoolTitlePlaceholder"}}
                     {{on "input" (pick "target.value" (set this "title"))}}
-                    {{on "keyup" (perform this.saveOrCancel)}}
+                    {{onKey "Enter" (perform this.save) event='keyup'}}
+                    {{onKey 'Escape' this.closeNewSchoolForm event='keyup'}}
                     {{this.validations.attach "title"}}
                   />
                   <YupValidationMessage
@@ -136,7 +124,8 @@ export default class SchoolsRootComponent extends Component {
                     value={{this.iliosAdministratorEmail}}
                     placeholder={{t "general.administratorEmailPlaceholder"}}
                     {{on "input" (pick "target.value" (set this "iliosAdministratorEmail"))}}
-                    {{on "keyup" (perform this.saveOrCancel)}}
+                    {{onKey "Enter" (perform this.save) event='keyup'}}
+                    {{onKey 'Escape' this.closeNewSchoolForm event='keyup'}}
                     {{this.validations.attach "iliosAdministratorEmail"}}
                   />
                   <YupValidationMessage
