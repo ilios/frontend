@@ -235,17 +235,11 @@ export default class ReportsCurriculumHeaderComponent extends Component {
             {{on "click" @runReport}}
             disabled={{not (and @countSelectedCourses this.selectedReport)}}
             id={{this.runButtonId}}
-            {{mouseHoverToggle (set this "showRunTooltip")}}
             data-test-run
           >
             <FaIcon @icon={{faPlay}} @title={{t "general.runReport"}} />
             {{t "general.runReport"}}
           </button>
-          {{#if this.showRunTooltip}}
-            <IliosTooltip @target={{this.runButtonElement}} class="ics-feed-tooltip">
-              {{t "general.runReport"}}
-            </IliosTooltip>
-          {{/if}}
         {{/if}}
       </div>
 
