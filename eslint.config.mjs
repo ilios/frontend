@@ -21,6 +21,7 @@ import ember from 'eslint-plugin-ember/recommended';
 import n from 'eslint-plugin-n';
 import qunit from 'eslint-plugin-qunit';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
+import eslintPluginYml from 'eslint-plugin-yml';
 import globals from 'globals';
 
 const esmParserOptions = {
@@ -32,9 +33,11 @@ export default defineConfig([
   globalIgnores(['dist/', 'coverage/', 'public/mockServiceWorker.js', '!**/.*']),
   js.configs.recommended,
   eslintConfigPrettier,
+  eslintPluginYml.configs.recommended,
   ember.configs.base,
   ember.configs.gjs,
   compat.configs['flat/recommended'],
+
   /**
    * https://eslint.org/docs/latest/use/configure/configuration-files#configuring-linter-options
    */
