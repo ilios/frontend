@@ -420,8 +420,8 @@ importers:
         specifier: ^9.0.3
         version: 9.1.0
       ember-primitives:
-        specifier: ^0.65.0
-        version: 0.65.0(@babel/core@7.29.17(supports-color@8.1.1))(@ember/test-helpers@5.8.1(@babel/core@7.29.17(supports-color@8.1.1)))(@ember/test-waiters@4.1.2)(@glimmer/component@2.2.1)(ember-modifier@4.3.0(@babel/core@7.29.17(supports-color@8.1.1)))(ember-resources@7.1.0(@glimmer/component@2.2.1))
+        specifier: ^0.66.0
+        version: 0.66.0(@babel/core@7.29.17(supports-color@8.1.1))(@ember/test-helpers@5.8.1(@babel/core@7.29.17(supports-color@8.1.1)))(@ember/test-waiters@4.1.2)(@glimmer/component@2.2.1)(ember-modifier@4.3.0(@babel/core@7.29.17(supports-color@8.1.1)))(ember-resources@7.1.0(@glimmer/component@2.2.1))(supports-color@8.1.1)
       ember-qunit:
         specifier: ^9.2.0
         version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@7.29.17(supports-color@8.1.1)))(qunit@2.26.0)
@@ -3705,6 +3705,9 @@ packages:
     resolution: {integrity: sha512-3slTltQV5ke53t3YVP2GYoswsQ6y+lhuVzKmt09tbEx91DapG8I/xa8W5OA0StvcQlavL3/vHrz/vCQEFs8bBA==}
     engines: {node: 14.* || 16.* || >= 18}
 
+  ember-element-helper@1.0.0:
+    resolution: {integrity: sha512-CJLe9tKet0vk1zTyJxzCyWNwh0CbjWGvCzwsB4uAgfsBzIiQLFcJBTsZbMFqVm0KXtZv+VSjSSXIJplZKtu6qg==}
+
   ember-eslint-parser@0.5.13:
     resolution: {integrity: sha512-b6ALDaxs9Bb4v0uagWud/5lECb78qpXHFv7M340dUHFW4Y0RuhlsfA4Rb+765X1+6KHp8G7TaAs0UgggWUqD3g==}
     engines: {node: '>=16.0.0'}
@@ -3798,8 +3801,8 @@ packages:
       '@glint/template':
         optional: true
 
-  ember-primitives@0.65.0:
-    resolution: {integrity: sha512-WlL2fXZwNRveZW3F8UTgw/htlLnu75WVDYvfnyfXBmOu5U19//wjO1P6JMURN4WMLiAvMk88Kd9+AAxPO8ILJQ==}
+  ember-primitives@0.66.0:
+    resolution: {integrity: sha512-+64odjB5eujgE/G0JsbO4nh5/Q37MX+MnHKbrO2aRIBLtQ/ByyNchKa5BQCo8TjrKhtdTp+NUMR2POOPkZUZRA==}
     hasBin: true
     peerDependencies:
       '@ember/test-helpers': '>= 3.2.0'
@@ -11321,6 +11324,16 @@ snapshots:
     dependencies:
       '@embroider/addon-shim': 1.11.0
 
+  ember-element-helper@1.0.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1):
+    dependencies:
+      '@embroider/addon-shim': 1.11.0
+      '@embroider/macros': 1.21.4(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
+      decorator-transforms: 2.4.0(@babel/core@7.29.17(supports-color@8.1.1))
+    transitivePeerDependencies:
+      - '@babel/core'
+      - '@glint/template'
+      - supports-color
+
   ember-eslint-parser@0.5.13(@babel/core@7.29.17(supports-color@8.1.1))(eslint@9.39.5(supports-color@8.1.1))(typescript@6.0.3):
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
@@ -11455,7 +11468,7 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
 
-  ember-primitives@0.65.0(@babel/core@7.29.17(supports-color@8.1.1))(@ember/test-helpers@5.8.1(@babel/core@7.29.17(supports-color@8.1.1)))(@ember/test-waiters@4.1.2)(@glimmer/component@2.2.1)(ember-modifier@4.3.0(@babel/core@7.29.17(supports-color@8.1.1)))(ember-resources@7.1.0(@glimmer/component@2.2.1)):
+  ember-primitives@0.66.0(@babel/core@7.29.17(supports-color@8.1.1))(@ember/test-helpers@5.8.1(@babel/core@7.29.17(supports-color@8.1.1)))(@ember/test-waiters@4.1.2)(@glimmer/component@2.2.1)(ember-modifier@4.3.0(@babel/core@7.29.17(supports-color@8.1.1)))(ember-resources@7.1.0(@glimmer/component@2.2.1))(supports-color@8.1.1):
     dependencies:
       '@babel/runtime': 7.29.17
       '@ember/test-waiters': 4.1.2
@@ -11463,7 +11476,7 @@ snapshots:
       '@floating-ui/dom': 1.8.0
       '@glimmer/component': 2.2.1
       decorator-transforms: 2.3.2(@babel/core@7.29.17(supports-color@8.1.1))
-      ember-element-helper: 0.8.8
+      ember-element-helper: 1.0.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       ember-modifier: 4.3.0(@babel/core@7.29.17(supports-color@8.1.1))
       ember-resources: 7.1.0(@glimmer/component@2.2.1)
       form-data-utils: 0.6.0
@@ -11477,6 +11490,7 @@ snapshots:
       '@ember/test-helpers': 5.8.1(@babel/core@7.29.17(supports-color@8.1.1))
     transitivePeerDependencies:
       - '@babel/core'
+      - supports-color
 
   ember-qunit-nice-errors@3.0.0(@babel/core@7.29.17(supports-color@8.1.1)):
     dependencies:
