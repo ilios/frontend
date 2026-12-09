@@ -59,46 +59,23 @@ export default class UserMenuComponent extends Component {
   }
 
   @action
-  keyDown(evt) {
-    // ignore key actions on the menu's button, these handlers are now wired up separately.
-    if (evt.target.tagName.toLowerCase() === 'button') {
-      return;
-    }
+  handleArrowDown(evt) {
+    evt.preventDefault();
     const item = evt.target.tagName.toLowerCase() === 'li' ? evt.target : evt.target.parentElement;
-
-    switch (evt.key) {
-      case 'ArrowDown':
-        evt.preventDefault();
-        this.handleArrowDown(evt, item);
-        break;
-      case 'ArrowUp':
-        evt.preventDefault();
-        this.handleArrowUp(item);
-        break;
-      case 'Escape':
-      case 'Tab':
-      case 'ArrowRight':
-      case 'ArrowLeft':
-        this.isOpen = false;
-        break;
+    if (item.nextElementSibling) {
+      item.nextElementSibling.querySelector('a').focus();
+    } else {
+      item.parentElement.firstElementChild.querySelector('a').focus();
     }
-
-    return true;
   }
 
-  async handleArrowDown(event, item) {
-      if (item.nextElementSibling) {
-        item.nextElementSibling.querySelector('a').focus();
-      } else {
-        item.parentElement.firstElementChild.querySelector('a').focus();
-      }
-  }
-
-  handleArrowUp(item) {
-    if (item?.previousElementSibling) {
+  handleArrowUp(evt) {
+    evt.preventDefault();
+    const item = evt.target.tagName.toLowerCase() === 'li' ? evt.target : evt.target.parentElement;
+    if (item.previousElementSibling) {
       item.previousElementSibling.querySelector('a').focus();
     } else {
-      item?.parentElement.lastElementChild.querySelector('a').focus();
+      item.parentElement.lastElementChild.querySelector('a').focus();
     }
   }
   <template>
@@ -107,7 +84,6 @@ export default class UserMenuComponent extends Component {
         class="user-menu header-menu{{if this.isOpen ' is-open'}}"
         aria-label={{t "general.userMenu"}}
         {{! template-lint-disable no-invalid-interactive }}
-        {{on "keydown" this.keyDown}}
         data-test-user-menu
       >
         <button
@@ -123,7 +99,7 @@ export default class UserMenuComponent extends Component {
           {{onKey "ArrowRight" this.closeMenu}}
           {{onKey "Escape" this.closeMenu}}
           {{onKey "Tab" this.closeMenu}}
-        >
+       >
           <FaIcon @icon={{faUser}} />
           <span id="{{templateId}}-user-menu-title">
             {{this.menuTitle}}
@@ -133,7 +109,17 @@ export default class UserMenuComponent extends Component {
         {{#if this.isOpen}}
           <div {{onClickOutside (set this "isOpen" false)}}>
             <ul class="menu">
-              <li tabindex="-1" data-test-item {{focus}}>
+              <li
+                tabindex="-1"
+                data-test-item
+                {{focus}}
+                {{onKey "ArrowLeft" this.closeMenu}}
+                {{onKey "ArrowRight" this.closeMenu}}
+                {{onKey "Escape" this.closeMenu}}
+                {{onKey "Tab" this.closeMenu}}
+                {{onKey "ArrowDown" this.handleArrowDown}}
+                {{onKey "ArrowUp" this.handleArrowUp}}
+               >
                 <LinkToWithAction
                   @route="myprofile"
                   @action={{set this "isOpen" false}}
@@ -144,7 +130,16 @@ export default class UserMenuComponent extends Component {
                   {{t "general.myProfile"}}
                 </LinkToWithAction>
               </li>
-              <li tabindex="-1" data-test-item>
+              <li
+                tabindex="-1"
+                data-test-item
+                {{onKey "ArrowLeft" this.closeMenu}}
+                {{onKey "ArrowRight" this.closeMenu}}
+                {{onKey "Escape" this.closeMenu}}
+                {{onKey "Tab" this.closeMenu}}
+                {{onKey "ArrowDown" this.handleArrowDown}}
+                {{onKey "ArrowUp" this.handleArrowUp}}
+                >
                 <LinkToWithAction
                   @route="logout"
                   @action={{set this "isOpen" false}}
