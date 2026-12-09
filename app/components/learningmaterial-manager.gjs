@@ -305,30 +305,6 @@ export default class LearningmaterialManagerComponent extends Component {
         {{#let (uniqueId) as |templateId|}}
           <section class="ilios-overview">
             <div class="overview-content">
-              <div class="overview-block" data-test-lm-owning-user>
-                <label>
-                  {{t "general.owner"}}:
-                </label>
-                <span class="owninguser">
-                  <UserNameInfo @user={{this.owningUser}} />
-                </span>
-              </div>
-              <div class="overview-block" data-test-lm-content-author>
-                <label>
-                  {{t "general.contentAuthor"}}:
-                </label>
-                <span class="originalauthor">
-                  {{this.originalAuthor}}
-                </span>
-              </div>
-              <div class="overview-block" data-test-lm-user-role>
-                <label>
-                  {{t "general.userRole"}}:
-                </label>
-                <span class="userrole">
-                  {{this.userRoleTitle}}
-                </span>
-              </div>
 
               {{#if this.isFile}}
                 <div class="overview-block filename">
@@ -423,6 +399,31 @@ export default class LearningmaterialManagerComponent extends Component {
                   </span>
                 </div>
               {{/if}}
+
+              <div class="overview-block" data-test-lm-owning-user>
+                <label>
+                  {{t "general.owner"}}:
+                </label>
+                <span class="owninguser">
+                  <UserNameInfo @user={{this.owningUser}} />
+                </span>
+              </div>
+              <div class="overview-block" data-test-lm-content-author>
+                <label>
+                  {{t "general.contentAuthor"}}:
+                </label>
+                <span class="originalauthor">
+                  {{this.originalAuthor}}
+                </span>
+              </div>
+              <div class="overview-block" data-test-lm-user-role>
+                <label>
+                  {{t "general.userRole"}}:
+                </label>
+                <span class="userrole">
+                  {{this.userRoleTitle}}
+                </span>
+              </div>
 
               <div class="overview-block" data-test-accessibility-agreement>
                 {{#if @editable}}
