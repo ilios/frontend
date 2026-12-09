@@ -53,8 +53,9 @@
       gap: 1em;
 
       div {
+        align-items: center;
         display: flex;
-        flex-direction: column;
+        gap: 0.5em;
       }
     }
 
