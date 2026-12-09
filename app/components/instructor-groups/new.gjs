@@ -1,12 +1,12 @@
 import { uniqueId } from '@ember/helper';
 import { on } from '@ember/modifier';
-import { action } from '@ember/object';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
+import onKey from 'ember-keyboard/modifiers/on-key';
 import set from 'ember-set-helper/helpers/set';
 import { string } from 'yup';
 
@@ -37,17 +37,6 @@ export default class InstructorGroupsNewComponent extends Component {
     await this.args.save(instructorGroup);
   });
 
-  @action
-  async keyboard({ keyCode }) {
-    if (13 === keyCode) {
-      await this.save.perform();
-      return;
-    }
-
-    if (27 === keyCode) {
-      this.args.cancel();
-    }
-  }
   <template>
     {{#let (uniqueId) as |templateId|}}
       <div class="new-instructor-group" data-test-instructor-groups-new>
@@ -66,7 +55,8 @@ export default class InstructorGroupsNewComponent extends Component {
               disabled={{this.save.isRunning}}
               placeholder={{t "general.instructorGroupTitlePlaceholder"}}
               value={{this.title}}
-              {{on "keyup" this.keyboard}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @cancel event="keyup"}}
               {{on "input" (pick "target.value" (set this "title"))}}
               {{this.validations.attach "title"}}
             />
