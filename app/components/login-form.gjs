@@ -1,6 +1,5 @@
 import { uniqueId } from '@ember/helper';
 import { on } from '@ember/modifier';
-import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { waitForFetch } from '@ember/test-waiters';
 import Component from '@glimmer/component';
@@ -8,6 +7,7 @@ import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
+import onKey from 'ember-keyboard/modifiers/on-key';
 import set from 'ember-set-helper/helpers/set';
 import { string } from 'yup';
 
@@ -58,14 +58,6 @@ export default class LoginFormComponent extends Component {
     return this.iliosConfig.apiHost
       ? this.iliosConfig.apiHost
       : window.location.protocol + '//' + window.location.host;
-  }
-
-  @action
-  async submitOnEnter(event) {
-    const keyCode = event.keyCode;
-    if (13 === keyCode) {
-      await this.authenticate.perform();
-    }
   }
 
   async loginWithCredentials(data) {
@@ -131,7 +123,7 @@ export default class LoginFormComponent extends Component {
                 disabled={{if this.authenticate.isRunning "disabled"}}
                 value={{this.username}}
                 {{on "input" (pick "target.value" (set this "username"))}}
-                {{on "keyup" this.submitOnEnter}}
+                {{onKey "Enter" (perform this.authenticate) event="keyup"}}
                 {{focus}}
                 {{this.validations.attach "username"}}
               />
@@ -151,7 +143,7 @@ export default class LoginFormComponent extends Component {
                 disabled={{if this.authenticate.isRunning "disabled"}}
                 value={{this.password}}
                 {{on "input" (pick "target.value" (set this "password"))}}
-                {{on "keyup" this.submitOnEnter}}
+                {{onKey "Enter" (perform this.authenticate) event="keyup"}}
                 {{this.validations.attach "username"}}
               />
               <YupValidationMessage
