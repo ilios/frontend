@@ -94,11 +94,11 @@ export default class UserMenuComponent extends Component {
           aria-expanded={{if this.isOpen "true" "false"}}
           data-test-toggle
           {{on "click" this.toggleMenu}}
-          {{onKey "ArrowDown" this.expandMenu}}
-          {{onKey "ArrowLeft" this.closeMenu}}
-          {{onKey "ArrowRight" this.closeMenu}}
-          {{onKey "Escape" this.closeMenu}}
-          {{onKey "Tab" this.closeMenu}}
+          {{onKey "ArrowDown" this.expandMenu event="keyup"}}
+          {{onKey "ArrowLeft" this.closeMenu event="keyup"}}
+          {{onKey "ArrowRight" this.closeMenu event="keyup"}}
+          {{onKey "Escape" this.closeMenu event="keyup"}}
+          {{onKey "Tab" this.closeMenu event="keyup"}}
        >
           <FaIcon @icon={{faUser}} />
           <span id="{{templateId}}-user-menu-title">
@@ -113,12 +113,12 @@ export default class UserMenuComponent extends Component {
                 tabindex="-1"
                 data-test-item
                 {{focus}}
-                {{onKey "ArrowLeft" this.closeMenu}}
-                {{onKey "ArrowRight" this.closeMenu}}
-                {{onKey "Escape" this.closeMenu}}
-                {{onKey "Tab" this.closeMenu}}
-                {{onKey "ArrowDown" this.handleArrowDown}}
-                {{onKey "ArrowUp" this.handleArrowUp}}
+                {{onKey "ArrowLeft" this.closeMenu event="keyup"}}
+                {{onKey "ArrowRight" this.closeMenu event="keyup"}}
+                {{onKey "Escape" this.closeMenu event="keyup"}}
+                {{onKey "Tab" this.closeMenu event="keyup"}}
+                {{onKey "ArrowDown" this.handleArrowDown event="keyup"}}
+                {{onKey "ArrowUp" this.handleArrowUp event="keyup"}}
                >
                 <LinkToWithAction
                   @route="myprofile"
@@ -133,12 +133,12 @@ export default class UserMenuComponent extends Component {
               <li
                 tabindex="-1"
                 data-test-item
-                {{onKey "ArrowLeft" this.closeMenu}}
-                {{onKey "ArrowRight" this.closeMenu}}
-                {{onKey "Escape" this.closeMenu}}
-                {{onKey "Tab" this.closeMenu}}
-                {{onKey "ArrowDown" this.handleArrowDown}}
-                {{onKey "ArrowUp" this.handleArrowUp}}
+                {{onKey "ArrowLeft" this.closeMenu event="keyup"}}
+                {{onKey "ArrowRight" this.closeMenu event="keyup"}}
+                {{onKey "Escape" this.closeMenu event="keyup"}}
+                {{onKey "Tab" this.closeMenu event="keyup"}}
+                {{onKey "ArrowDown" this.handleArrowDown event="keyup"}}
+                {{onKey "ArrowUp" this.handleArrowUp event="keyup"}}
                 >
                 <LinkToWithAction
                   @route="logout"
