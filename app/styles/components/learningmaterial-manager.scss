@@ -31,6 +31,10 @@
 
     .overview-content {
       row-gap: 0.25rem;
+
+      .copy-btn {
+        @include m.font-size("smallest");
+      }
     }
   }
 
