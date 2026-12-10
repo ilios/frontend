@@ -3,11 +3,6 @@ const API_VERSION = require('./api-version.js');
 module.exports = function (deployTarget) {
   var ENV = {
     build: {},
-    pipeline: {
-      runOrder: {
-        archive: { after: ['gzip', 'brotli'] },
-      },
-    },
     's3-index': {
       region: 'us-west-2',
       filePattern(context) {
@@ -58,16 +53,6 @@ module.exports = function (deployTarget) {
 
         return jsonBlueprint;
       },
-    },
-    gzip: {
-      filePattern: '**/*.{js,css,json,ico,map,xml,txt,svg,eot,ttf,webmanifest}',
-      ignorePattern: 'index.json',
-      keep: true,
-    },
-    brotli: {
-      filePattern: '**/*.{js,css,json,ico,map,xml,txt,svg,eot,ttf,webmanifest}',
-      ignorePattern: 'index.json',
-      keep: true,
     },
   };
 

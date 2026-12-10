@@ -350,9 +350,6 @@ importers:
       ember-cli-deploy-archive:
         specifier: ^1.0.0
         version: 1.0.0(supports-color@8.1.1)
-      ember-cli-deploy-brotli:
-        specifier: ^0.5.1
-        version: 0.5.1(supports-color@8.1.1)
       ember-cli-deploy-build:
         specifier: ^3.0.0
         version: 3.0.0(@babel/core@7.29.19(supports-color@8.1.1))(eslint@9.39.5(supports-color@8.1.1))
@@ -362,9 +359,6 @@ importers:
       ember-cli-deploy-display-revisions:
         specifier: ^3.0.0
         version: 3.0.0
-      ember-cli-deploy-gzip:
-        specifier: ^3.0.0
-        version: 3.0.0(@babel/core@7.29.19(supports-color@8.1.1))(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)
       ember-cli-deploy-json-config:
         specifier: ^1.0.1
         version: 1.0.1
@@ -3580,10 +3574,6 @@ packages:
     resolution: {integrity: sha512-2bUM0vXg4OEwF8kfD99TVBk3aBII6vppvLnSvVRdLtg0sgpIXSrwTI9ND29SJ197U7rT7fOCLjlEurK7IpOeQQ==}
     engines: {node: 14.* || 16.* || >= 18}
 
-  ember-cli-deploy-brotli@0.5.1:
-    resolution: {integrity: sha512-AQA55j0ERsV2fFFaLmn9869drCxJJkEv6vyCHYqqAAjYj/qRmpb3Q0lBX11IO9LJqyNK1w8JBDJE8UIBlHHdzw==}
-    engines: {node: '>= 20'}
-
   ember-cli-deploy-build@3.0.0:
     resolution: {integrity: sha512-nCgRkQ/ujzy4fqxSvoaQD8j1ev3LOA30STlZTvHt+dhyfYC6ojMqTBl7SatPcv7Fz6Vy6BqE/Sqy3vhOHCzQJg==}
     engines: {node: 14.* || 16.* || 18.* || >= 20}
@@ -3595,10 +3585,6 @@ packages:
   ember-cli-deploy-display-revisions@3.0.0:
     resolution: {integrity: sha512-4saEjD8XlKOeY5Whx8189RiDIFBUJXUZ5DdQZovE+/gyuptHi+kBYZFVlmvDWPNujEEKWBBjpFbdmFudF2wMjw==}
     engines: {node: 14.* || 16.* || 18.* || >= 20}
-
-  ember-cli-deploy-gzip@3.0.0:
-    resolution: {integrity: sha512-JUKHPHYgpGkgybewsKeMbWc9KL0gNB/kNPoHcfjVZsyeW6Ms+rAexwKqSLMuBgXZeDQEZN5AifyVJ3aHAy8iMg==}
-    engines: {node: 14.x || 16.x || 18.x || >= 20.x}
 
   ember-cli-deploy-json-config@1.0.1:
     resolution: {integrity: sha512-QTVipyuuXfD3mfRuqEtcTTv8NXLVLOgWz/ZlECv8ORNsA2Ez4q7HnxAYMAUsO+q+wRAT7LuzlPebZZhW1Ezl3Q==}
@@ -6243,10 +6229,6 @@ packages:
 
   rsvp@3.6.2:
     resolution: {integrity: sha512-OfWGQTb9vnwRjwtA2QwpG2ICclHC3pgXZO5xt8H2EfgDquO0qVdSb5T88L4qJVAEugbS56pAuV4XZM58UX8ulw==}
-    engines: {node: 0.12.* || 4.* || 6.* || >= 7.*}
-
-  rsvp@4.7.0:
-    resolution: {integrity: sha512-pK7yj3CAm6vY5YwJLY8Q/LcQcZ134AbZEdH5kt3g/x5kZNizL/XDFrhpXrdhJ1j48YZXR3wUUC0H738D2nmgjQ==}
     engines: {node: 0.12.* || 4.* || 6.* || >= 7.*}
 
   rsvp@4.8.5:
@@ -10980,17 +10962,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ember-cli-deploy-brotli@0.5.1(supports-color@8.1.1):
-    dependencies:
-      chalk: 2.3.0
-      core-object: 3.1.5
-      ember-cli-babel: 7.26.11(supports-color@8.1.1)
-      ember-cli-deploy-plugin: 0.2.9
-      minimatch: 3.1.5
-      rsvp: 4.7.0
-    transitivePeerDependencies:
-      - supports-color
-
   ember-cli-deploy-build@3.0.0(@babel/core@7.29.19(supports-color@8.1.1))(eslint@9.39.5(supports-color@8.1.1)):
     dependencies:
       '@babel/eslint-parser': 7.29.17(@babel/core@7.29.19(supports-color@8.1.1))(eslint@9.39.5(supports-color@8.1.1))
@@ -11017,20 +10988,6 @@ snapshots:
       ember-cli-deploy-plugin: 0.2.9
       luxon: 3.7.2
       rsvp: 4.8.5
-
-  ember-cli-deploy-gzip@3.0.0(@babel/core@7.29.19(supports-color@8.1.1))(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1):
-    dependencies:
-      '@babel/eslint-parser': 7.29.17(@babel/core@7.29.19(supports-color@8.1.1))(eslint@9.39.5(supports-color@8.1.1))
-      '@babel/preset-env': 7.29.17(@babel/core@7.29.19(supports-color@8.1.1))(supports-color@8.1.1)
-      chalk: 4.1.2
-      core-object: 3.1.5
-      ember-cli-deploy-plugin: 0.2.9
-      minimatch: 3.1.5
-      rsvp: 4.8.5
-    transitivePeerDependencies:
-      - '@babel/core'
-      - eslint
-      - supports-color
 
   ember-cli-deploy-json-config@1.0.1:
     dependencies:
@@ -14070,8 +14027,6 @@ snapshots:
   rsvp@3.2.1: {}
 
   rsvp@3.6.2: {}
-
-  rsvp@4.7.0: {}
 
   rsvp@4.8.5: {}
 
