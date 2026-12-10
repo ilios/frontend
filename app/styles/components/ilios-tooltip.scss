@@ -7,7 +7,7 @@
     padding: 0.25rem 0.5rem;
     border: 1px solid light-dark(var(--grey), var(--grey));
     border-radius: 4px;
-    max-width: 80%;
+    max-width: 100%;
 
     .arrow,
     .arrow::before {
@@ -32,6 +32,10 @@
     top: -4px;
   }
 
+  &[data-popper-placement^="left"] {
+    padding: 0;
+  }
+
   &[data-popper-placement^="left"] .arrow {
     right: -4px;
   }
@@ -44,9 +48,4 @@
   &[data-popper-placement^="right"] .arrow {
     left: -4px;
   }
-}
-
-// tooltips are outside the document flow so have to be styled outside the component
-.ilios-tooltip.ics-feed-tooltip .content {
-  max-width: 100%;
 }

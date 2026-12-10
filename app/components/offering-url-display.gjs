@@ -1,4 +1,3 @@
-import { hash } from '@ember/helper';
 import { guidFor } from '@ember/object/internals';
 import FaIcon from '@fortawesome/ember-fontawesome/components/fa-icon';
 import { faCheck, faCopy } from '@fortawesome/free-solid-svg-icons';
@@ -26,6 +25,18 @@ export default class OfferingUrlDisplayComponent extends Component {
   getOfferingLink = () => {
     return this.args.url;
   };
+
+  popperOptions = {
+    placement: 'right',
+    modifiers: [
+      {
+        name: 'flip',
+        options: {
+          fallbackPlacements: ['bottom'],
+        },
+      },
+    ],
+  };
   <template>
     {{#if @url}}
       <span class="offering-url-display" ...attributes>
@@ -48,7 +59,7 @@ export default class OfferingUrlDisplayComponent extends Component {
       {{#if this.copy.isRunning}}
         <IliosTooltip
           @target={{this.copyButtonElement}}
-          @options={{hash placement="right"}}
+          @options={{this.popperOptions}}
           class="offering-url-display-success-message-tooltip"
         >
           {{t "general.copiedSuccessfully"}}

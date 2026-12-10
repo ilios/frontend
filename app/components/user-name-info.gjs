@@ -16,6 +16,17 @@ export default class UserNameInfoComponent extends Component {
   @service iliosConfig;
   @tracked isHoveringOverUsernameInfo = false;
 
+  popperOptions = {
+    modifiers: [
+      {
+        name: 'offset',
+        options: {
+          offset: [0, 5],
+        },
+      },
+    ],
+  };
+
   showCampusNameOfRecordConfig = new TrackedAsyncData(
     this.iliosConfig.itemFromConfig('showCampusNameOfRecord'),
   );
@@ -56,7 +67,7 @@ export default class UserNameInfoComponent extends Component {
             class="info"
           />
           {{#if this.isHoveringOverUsernameInfo}}
-            <IliosTooltip @target={{this.usernameInfoElement}}>
+            <IliosTooltip @target={{this.usernameInfoElement}} @options={{this.popperOptions}}>
               <strong>{{t "general.campusNameOfRecord"}}:</strong>
               {{@user.fullNameFromFirstMiddleLastName}}
             </IliosTooltip>
