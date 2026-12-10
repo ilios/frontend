@@ -453,11 +453,7 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
       'lm has an a11y toggle',
     );
     assert.notOk(
-      page.details.learningMaterials.manager.markedAccessibleToggleYes,
-      'lm a11y toggle is not set to yes',
-    );
-    assert.ok(
-      page.details.learningMaterials.manager.markedAccessibleToggleNo,
+      page.details.learningMaterials.manager.markedAccessible,
       'lm a11y toggle is set to no',
     );
     assert.notOk(page.details.learningMaterials.manager.hasLink, 'lm does not have link');
@@ -487,12 +483,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
       'lm has an a11y toggle',
     );
     assert.ok(
-      page.details.learningMaterials.manager.markedAccessibleToggleYes,
+      page.details.learningMaterials.manager.markedAccessible,
       'lm a11y toggle is set to yes',
-    );
-    assert.notOk(
-      page.details.learningMaterials.manager.markedAccessibleToggleNo,
-      'lm a11y toggle is not set to no',
     );
     assert.notOk(page.details.learningMaterials.manager.hasLink, 'lm does not have link');
     assert.notOk(page.details.learningMaterials.manager.hasCitation, 'lm does not have citation');
@@ -514,11 +506,7 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
       'lm has an a11y toggle',
     );
     assert.notOk(
-      page.details.learningMaterials.manager.markedAccessibleToggleYes,
-      'lm a11y toggle is not set to yes',
-    );
-    assert.ok(
-      page.details.learningMaterials.manager.markedAccessibleToggleNo,
+      page.details.learningMaterials.manager.markedAccessible,
       'lm a11y toggle is set to no',
     );
 
@@ -534,12 +522,8 @@ module('Acceptance | Course - Learning Materials', function (hooks) {
       'lm has an a11y toggle',
     );
     assert.ok(
-      page.details.learningMaterials.manager.markedAccessibleToggleYes,
+      page.details.learningMaterials.manager.markedAccessible,
       'lm a11y toggle is set to yes',
-    );
-    assert.notOk(
-      page.details.learningMaterials.manager.markedAccessibleToggleNo,
-      'lm a11y toggle is not set to no',
     );
   });
 

@@ -446,6 +446,7 @@ export default class LearningmaterialManagerComponent extends Component {
                       checked={{this.markedAccessible}}
                       id="meets-accessibility-requirements"
                       {{on "click" (set this "markedAccessible" (not this.markedAccessible))}}
+                      data-test-meets-accessibility-checkbox
                     />
                   </div>
                 {{else if this.markedAccessible}}
@@ -521,6 +522,7 @@ export default class LearningmaterialManagerComponent extends Component {
                     checked={{this.required}}
                     id="required"
                     {{on "click" (set this "required" (not this.required))}}
+                    data-test-required-checkbox
                   />
                 {{else if this.required}}
                   <span class="add">
@@ -574,6 +576,7 @@ export default class LearningmaterialManagerComponent extends Component {
                     checked={{this.publicNotes}}
                     id="show-notes-to-students"
                     {{on "click" (set this "publicNotes" (not this.publicNotes))}}
+                    data-test-public-notes-checkbox
                   />
                 {{else if this.publicNotes}}
                   <span class="add">
