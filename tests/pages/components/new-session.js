@@ -14,6 +14,7 @@ const definition = {
   title: {
     scope: '[data-test-title]',
     set: fillable(),
+    esc: triggerable('keyup', '', { eventProperties: { key: 'Escape' } }),
     submit: triggerable('keyup', '', { eventProperties: { key: 'Enter' } }),
     hasError: hasClass('has-error'),
   },
