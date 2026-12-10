@@ -7,6 +7,7 @@ import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
+import onKey from 'ember-keyboard/modifiers/on-key';
 import { eq } from 'ember-truth-helpers';
 import isArray from 'ember-truth-helpers/helpers/is-array';
 import { string } from 'yup';
@@ -68,25 +69,6 @@ export default class NewSessionComponent extends Component {
   });
 
   @action
-  keyboard(event) {
-    const keyCode = event.keyCode;
-    const target = event.target;
-
-    if ('text' !== target.type) {
-      return;
-    }
-
-    if (13 === keyCode) {
-      this.saveNewSession.perform();
-      return;
-    }
-
-    if (27 === keyCode) {
-      this.cancel();
-    }
-  }
-
-  @action
   changeSelectedSessionTypeId(event) {
     this.selectedSessionTypeId = Number(event.target.value);
   }
@@ -111,7 +93,8 @@ export default class NewSessionComponent extends Component {
               value={{this.title}}
               placeholder={{t "general.sessionTitlePlaceholder"}}
               {{on "input" this.changeTitle}}
-              {{on "keyup" this.keyboard}}
+              {{onKey "Enter" (perform this.saveNewSession) event="keyup"}}
+              {{onKey "Escape" @cancel event="keyup"}}
               {{this.validations.attach "title"}}
               class={{if this.validations.errors.title "has-error"}}
               disabled={{this.saveNewSession.isRunning}}
