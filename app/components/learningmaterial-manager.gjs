@@ -11,7 +11,7 @@ import perform from 'ember-concurrency/helpers/perform';
 import formatDate from 'ember-intl/helpers/format-date';
 import t from 'ember-intl/helpers/t';
 import set from 'ember-set-helper/helpers/set';
-import { and, eq } from 'ember-truth-helpers';
+import { and, eq, not } from 'ember-truth-helpers';
 import { DateTime } from 'luxon';
 import { date, string } from 'yup';
 
@@ -25,7 +25,6 @@ import LoadingSpinner from './loading-spinner';
 import MeshManager from './mesh-manager';
 import TimePicker from './time-picker';
 import TimedReleaseSchedule from './timed-release-schedule';
-import ToggleYesno from './toggle-yesno';
 import UserNameInfo from './user-name-info';
 import YupValidationMessage from './yup-validation-message';
 
@@ -428,7 +427,7 @@ export default class LearningmaterialManagerComponent extends Component {
               <div class="overview-block" data-test-accessibility-agreement>
                 {{#if @editable}}
                   <div class="marked-accessible-toggle">
-                    <label>
+                    <label for="meets-accessibility-requirements">
                       {{t "general.accessibilityAgreementOverview"}}:
                     </label>
                     {{#if @accessibilityRequirementsLink}}
@@ -442,9 +441,11 @@ export default class LearningmaterialManagerComponent extends Component {
                         <FaIcon @icon={{faArrowUpRightFromSquare}} />
                       </a>
                     {{/if}}
-                    <ToggleYesno
-                      @yes={{this.markedAccessible}}
-                      @toggle={{set this "markedAccessible"}}
+                    <input
+                      type="checkbox"
+                      checked={{this.markedAccessible}}
+                      id="meets-accessibility-requirements"
+                      {{on "click" (set this "markedAccessible" (not this.markedAccessible))}}
                     />
                   </div>
                 {{else if this.markedAccessible}}
@@ -511,11 +512,16 @@ export default class LearningmaterialManagerComponent extends Component {
               </div>
 
               <div>
-                <label>
+                <label for="required">
                   {{t "general.required"}}:
                 </label>
                 {{#if @editable}}
-                  <ToggleYesno @yes={{this.required}} @toggle={{set this "required"}} />
+                  <input
+                    type="checkbox"
+                    checked={{this.required}}
+                    id="required"
+                    {{on "click" (set this "required" (not this.required))}}
+                  />
                 {{else if this.required}}
                   <span class="add">
                     {{t "general.yes"}}
@@ -559,11 +565,16 @@ export default class LearningmaterialManagerComponent extends Component {
               </div>
 
               <div class="publicnotes">
-                <label>
+                <label for="show-notes-to-students">
                   {{t "general.showNotesToStudents"}}:
                 </label>
                 {{#if @editable}}
-                  <ToggleYesno @yes={{this.publicNotes}} @toggle={{set this "publicNotes"}} />
+                  <input
+                    type="checkbox"
+                    checked={{this.publicNotes}}
+                    id="show-notes-to-students"
+                    {{on "click" (set this "publicNotes" (not this.publicNotes))}}
+                  />
                 {{else if this.publicNotes}}
                   <span class="add">
                     {{t "general.yes"}}
