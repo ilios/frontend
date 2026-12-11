@@ -18,6 +18,7 @@ const definition = {
   ),
   chooseYear: fillable('[data-test-year]'),
   submitOnEnter: triggerable('keyup', '[data-test-title]', { eventProperties: { key: 'Enter' } }),
+  cancelOnEscape: triggerable('keyup', '[data-test-title]', { eventProperties: { key: 'Escape'} }),
   save: clickable('[data-test-save]'),
   cancel: clickable('[data-test-cancel]'),
   years: collection('[data-test-year] option', {

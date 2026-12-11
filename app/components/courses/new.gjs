@@ -8,6 +8,7 @@ import { TrackedAsyncData } from 'ember-async-data';
 import { task } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
+import onKey from 'ember-keyboard/modifiers/on-key';
 import add from 'ember-math-helpers/helpers/add';
 import set from 'ember-set-helper/helpers/set';
 import { eq, not } from 'ember-truth-helpers';
@@ -63,23 +64,6 @@ export default class CoursesNewComponent extends Component {
     this.selectedYear = Number(year);
   }
 
-  @action
-  keyboard(event) {
-    const keyCode = event.keyCode;
-    const target = event.target;
-
-    if ('text' !== target.type) {
-      return;
-    }
-    if (13 === keyCode) {
-      this.saveCourse.perform();
-      return;
-    }
-    if (27 === keyCode) {
-      this.args.cancel();
-    }
-  }
-
   saveCourse = task({ drop: true }, async () => {
     this.validations.addErrorDisplayForAllFields();
     const isValid = await this.validations.isValid();
@@ -115,7 +99,8 @@ export default class CoursesNewComponent extends Component {
                 placeholder={{t "general.courseTitlePlaceholder"}}
                 type="text"
                 value={{this.title}}
-                {{on "keyup" this.keyboard}}
+                {{onKey "Enter" (perform this.saveCourse) event="keyup"}}
+                {{onKey "Escape" @cancel event="keyup"}}
                 {{on "input" (pick "target.value" (set this "title"))}}
                 {{this.validations.attach "title"}}
                 data-test-title

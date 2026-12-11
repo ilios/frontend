@@ -123,6 +123,20 @@ module('Integration | Component | courses/new', function (hooks) {
     assert.verifySteps(['cancel called']);
   });
 
+  test('cancel on pressing Escape in title field', async function (assert) {
+    this.set('cancel', () => {
+      assert.step('cancel called');
+    });
+    await render(
+      <template>
+        <New @currentSchool={{this.school}} @save={{(noop)}} @cancel={{this.cancel}} />
+      </template>,
+    );
+    await component.title('test course');
+    await component.cancelOnEscape();
+    assert.verifySteps(['cancel called']);
+  });
+
   test('save', async function (assert) {
     const thisYear = new Date().getFullYear();
     const academicYear = await this.server.create('academic-year', { id: thisYear });
