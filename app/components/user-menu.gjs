@@ -10,6 +10,7 @@ import { TrackedAsyncData } from 'ember-async-data';
 import onClickOutside from 'ember-click-outside/modifiers/on-click-outside';
 import { task, timeout } from 'ember-concurrency';
 import t from 'ember-intl/helpers/t';
+import onKey from 'ember-keyboard/modifiers/on-key';
 import set from 'ember-set-helper/helpers/set';
 
 import focus from '../modifiers/focus';
@@ -46,51 +47,35 @@ export default class UserMenuComponent extends Component {
   }
 
   @action
-  keyDown(evt) {
-    const button = evt.target.tagName.toLowerCase() === 'button' ? evt.target : null;
-    let item;
-    if (!button) {
-      item = evt.target.tagName.toLowerCase() === 'li' ? evt.target : evt.target.parentElement;
-    }
-
-    switch (evt.key) {
-      case 'ArrowDown':
-        evt.preventDefault();
-        this.handleArrowDown(evt, item);
-        break;
-      case 'ArrowUp':
-        evt.preventDefault();
-        this.handleArrowUp(item);
-        break;
-      case 'Escape':
-      case 'Tab':
-      case 'ArrowRight':
-      case 'ArrowLeft':
-        this.isOpen = false;
-        break;
-    }
-
-    return true;
-  }
-
-  async handleArrowDown(event, item) {
-    if (event.target.tagName.toLowerCase() === 'button') {
+  async expandMenu() {
+    if (!this.isOpen) {
       this.isOpen = true;
       await this.focusFirstLink.perform();
-    } else {
-      if (item.nextElementSibling) {
-        item.nextElementSibling.querySelector('a').focus();
-      } else {
-        item.parentElement.firstElementChild.querySelector('a').focus();
-      }
     }
   }
 
-  handleArrowUp(item) {
-    if (item?.previousElementSibling) {
+  @action closeMenu() {
+    this.isOpen = false;
+  }
+
+  @action
+  handleArrowDown(evt) {
+    evt.preventDefault();
+    const item = evt.target.tagName.toLowerCase() === 'li' ? evt.target : evt.target.parentElement;
+    if (item.nextElementSibling) {
+      item.nextElementSibling.querySelector('a').focus();
+    } else {
+      item.parentElement.firstElementChild.querySelector('a').focus();
+    }
+  }
+
+  handleArrowUp(evt) {
+    evt.preventDefault();
+    const item = evt.target.tagName.toLowerCase() === 'li' ? evt.target : evt.target.parentElement;
+    if (item.previousElementSibling) {
       item.previousElementSibling.querySelector('a').focus();
     } else {
-      item?.parentElement.lastElementChild.querySelector('a').focus();
+      item.parentElement.lastElementChild.querySelector('a').focus();
     }
   }
   <template>
@@ -99,7 +84,6 @@ export default class UserMenuComponent extends Component {
         class="user-menu header-menu{{if this.isOpen ' is-open'}}"
         aria-label={{t "general.userMenu"}}
         {{! template-lint-disable no-invalid-interactive }}
-        {{on "keydown" this.keyDown}}
         data-test-user-menu
       >
         <button
@@ -110,7 +94,12 @@ export default class UserMenuComponent extends Component {
           aria-expanded={{if this.isOpen "true" "false"}}
           data-test-toggle
           {{on "click" this.toggleMenu}}
-        >
+          {{onKey "ArrowDown" this.expandMenu event="keyup"}}
+          {{onKey "ArrowLeft" this.closeMenu event="keyup"}}
+          {{onKey "ArrowRight" this.closeMenu event="keyup"}}
+          {{onKey "Escape" this.closeMenu event="keyup"}}
+          {{onKey "Tab" this.closeMenu event="keyup"}}
+       >
           <FaIcon @icon={{faUser}} />
           <span id="{{templateId}}-user-menu-title">
             {{this.menuTitle}}
@@ -120,7 +109,17 @@ export default class UserMenuComponent extends Component {
         {{#if this.isOpen}}
           <div {{onClickOutside (set this "isOpen" false)}}>
             <ul class="menu">
-              <li tabindex="-1" data-test-item {{focus}}>
+              <li
+                tabindex="-1"
+                data-test-item
+                {{focus}}
+                {{onKey "ArrowLeft" this.closeMenu event="keyup"}}
+                {{onKey "ArrowRight" this.closeMenu event="keyup"}}
+                {{onKey "Escape" this.closeMenu event="keyup"}}
+                {{onKey "Tab" this.closeMenu event="keyup"}}
+                {{onKey "ArrowDown" this.handleArrowDown event="keyup"}}
+                {{onKey "ArrowUp" this.handleArrowUp event="keyup"}}
+               >
                 <LinkToWithAction
                   @route="myprofile"
                   @action={{set this "isOpen" false}}
@@ -131,7 +130,16 @@ export default class UserMenuComponent extends Component {
                   {{t "general.myProfile"}}
                 </LinkToWithAction>
               </li>
-              <li tabindex="-1" data-test-item>
+              <li
+                tabindex="-1"
+                data-test-item
+                {{onKey "ArrowLeft" this.closeMenu event="keyup"}}
+                {{onKey "ArrowRight" this.closeMenu event="keyup"}}
+                {{onKey "Escape" this.closeMenu event="keyup"}}
+                {{onKey "Tab" this.closeMenu event="keyup"}}
+                {{onKey "ArrowDown" this.handleArrowDown event="keyup"}}
+                {{onKey "ArrowUp" this.handleArrowUp event="keyup"}}
+                >
                 <LinkToWithAction
                   @route="logout"
                   @action={{set this "isOpen" false}}
