@@ -7,6 +7,7 @@ import { TrackedAsyncData } from 'ember-async-data';
 import { task } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
+import onKey from 'ember-keyboard/modifiers/on-key';
 import set from 'ember-set-helper/helpers/set';
 import { string } from 'yup';
 
@@ -58,16 +59,6 @@ export default class SchoolNewVocabularyFormComponent extends Component {
     this.validations.clearErrorDisplay();
   });
 
-  saveOrCancel = task({ drop: true }, async (event) => {
-    const keyCode = event.keyCode;
-    if (13 === keyCode) {
-      await this.save.perform();
-      return;
-    }
-    if (27 === keyCode) {
-      this.args.close();
-    }
-  });
   <template>
     {{#let (uniqueId) as |templateId|}}
       <div class="school-new-vocabulary-form" data-test-school-new-vocabulary-form ...attributes>
@@ -86,7 +77,8 @@ export default class SchoolNewVocabularyFormComponent extends Component {
               placeholder={{t "general.vocabularyPlaceholder"}}
               {{focus}}
               {{on "input" (pick "target.value" (set this "title"))}}
-              {{on "keyup" (perform this.saveOrCancel)}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @close event="keyup"}}
               {{this.validations.attach "title"}}
             />
             <YupValidationMessage

@@ -77,6 +77,19 @@ module('Integration | Component | school/new-vocabulary-form', function (hooks) 
     assert.verifySteps(['close called']);
   });
 
+  test('pressing Escape in title input field closes form', async function (assert) {
+    this.set('school', this.schoolModel);
+    this.set('close', () => {
+      assert.step('close called');
+    });
+    await render(
+      <template><NewVocabularyForm @school={{this.school}} @close={{this.close}} /></template>,
+    );
+    await component.title.focus();
+    await component.title.cancel();
+    assert.verifySteps(['close called']);
+  });
+
   test('save', async function (assert) {
     const newTitle = 'New Vocabulary';
     this.set('school', this.schoolModel);
@@ -93,6 +106,25 @@ module('Integration | Component | school/new-vocabulary-form', function (hooks) 
     );
     await component.title.set(newTitle);
     await component.submit.click();
+    assert.verifySteps(['save called']);
+  });
+
+  test('pressing Enter in title input field saves form', async function (assert) {
+    const newTitle = 'New Vocabulary';
+    this.set('school', this.schoolModel);
+    this.set('save', async (title, school, active) => {
+      assert.step('save called');
+      assert.strictEqual(title, newTitle);
+      assert.strictEqual(parseInt(school.id, 10), 1);
+      assert.true(active);
+    });
+    await render(
+      <template>
+        <NewVocabularyForm @school={{this.school}} @close={{(noop)}} @save={{this.save}} />
+      </template>,
+    );
+    await component.title.set(newTitle);
+    await component.title.submit();
     assert.verifySteps(['save called']);
   });
 });
