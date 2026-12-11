@@ -59,5 +59,9 @@
     align-items: flex-end;
     display: flex;
     min-height: 1.5rem;
+
+    .marked-accessible-toggle {
+      display: flex;
+    }
   }
 }

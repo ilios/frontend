@@ -101,6 +101,11 @@
     @include m.detail-container-content;
     padding: 0;
 
+    .ilios-overview {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
     table {
       margin-bottom: 0;
 
