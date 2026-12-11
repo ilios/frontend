@@ -2,9 +2,10 @@ import {
   clickable,
   create,
   fillable,
+  focusable,
   isPresent,
   isVisible,
-  text,
+  text, triggerable,
   value,
 } from 'ember-cli-page-object';
 
@@ -13,10 +14,16 @@ const definition = {
   save: clickable('[data-test-save]'),
   cancel: clickable('[data-test-cancel]'),
   isVisible: isVisible(),
-  set: fillable('input'),
-  value: value('input'),
-  hasError: isPresent('[data-test-number-of-groups-validation-error-message]'),
-  error: text('[data-test-number-of-groups-validation-error-message]'),
+  numberOfGroups: {
+    scope: '[data-test-numgroups]',
+    set: fillable('input'),
+    focus: focusable('input'),
+    submit: triggerable('keyup', 'input', { eventProperties: { key: 'Enter' } }),
+    cancel: triggerable('keyup', 'input', { eventProperties: { key: 'Escape' } }),
+    value: value('input'),
+    hasError: isPresent('[data-test-number-of-groups-validation-error-message]'),
+    error: text('[data-test-number-of-groups-validation-error-message]'),
+  }
 };
 
 export default definition;
