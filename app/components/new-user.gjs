@@ -9,6 +9,7 @@ import { TrackedAsyncData } from 'ember-async-data';
 import { task } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
+import onKey from 'ember-keyboard/modifiers/on-key';
 import set from 'ember-set-helper/helpers/set';
 import { eq, not } from 'ember-truth-helpers';
 import { DateTime } from 'luxon';
@@ -260,14 +261,6 @@ export default class NewUserComponent extends Component {
     this.args.transitionToUser(user.get('id'));
   });
 
-  saveOrCancel = task({ drop: true }, async (event) => {
-    const keyCode = event.keyCode;
-    if (13 === keyCode) {
-      await this.save.perform();
-    } else if (27 === keyCode) {
-      this.args.close();
-    }
-  });
   <template>
     {{#let (uniqueId) as |templateId|}}
       <div class="new-user" data-test-new-user ...attributes>
@@ -295,7 +288,8 @@ export default class NewUserComponent extends Component {
               type="text"
               value={{this.firstName}}
               {{on "input" (pick "target.value" (set this "firstName"))}}
-              {{on "keyup" (perform this.saveOrCancel)}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @close event="keyup"}}
               {{this.validations.attach "firstName"}}
             />
             <YupValidationMessage
@@ -313,7 +307,8 @@ export default class NewUserComponent extends Component {
               type="text"
               value={{this.middleName}}
               {{on "input" (pick "target.value" (set this "middleName"))}}
-              {{on "keyup" (perform this.saveOrCancel)}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @close event="keyup"}}
               {{this.validations.attach "middleName"}}
             />
             <YupValidationMessage
@@ -331,7 +326,8 @@ export default class NewUserComponent extends Component {
               type="text"
               value={{this.lastName}}
               {{on "input" (pick "target.value" (set this "lastName"))}}
-              {{on "keyup" (perform this.saveOrCancel)}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @close event="keyup"}}
               {{this.validations.attach "lastName"}}
             />
             <YupValidationMessage
@@ -349,7 +345,8 @@ export default class NewUserComponent extends Component {
               type="text"
               value={{this.campusId}}
               {{on "input" (pick "target.value" (set this "campusId"))}}
-              {{on "keyup" (perform this.saveOrCancel)}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @close event="keyup"}}
               {{this.validations.attach "campusId"}}
             />
             <YupValidationMessage
@@ -367,7 +364,8 @@ export default class NewUserComponent extends Component {
               type="text"
               value={{this.otherId}}
               {{on "input" (pick "target.value" (set this "otherId"))}}
-              {{on "keyup" (perform this.saveOrCancel)}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @close event="keyup"}}
               {{this.validations.attach "otherId"}}
             />
             <YupValidationMessage
@@ -385,7 +383,8 @@ export default class NewUserComponent extends Component {
               type="text"
               value={{this.email}}
               {{on "input" (pick "target.value" (set this "email"))}}
-              {{on "keyup" (perform this.saveOrCancel)}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @close event="keyup"}}
               {{this.validations.attach "email"}}
             />
             <YupValidationMessage
@@ -403,7 +402,8 @@ export default class NewUserComponent extends Component {
               type="text"
               value={{this.phone}}
               {{on "input" (pick "target.value" (set this "phone"))}}
-              {{on "keyup" (perform this.saveOrCancel)}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @close event="keyup"}}
               {{this.validations.attach "phone"}}
             />
             <YupValidationMessage
@@ -421,7 +421,8 @@ export default class NewUserComponent extends Component {
               type="text"
               value={{this.username}}
               {{on "input" (pick "target.value" (set this "username"))}}
-              {{on "keyup" (perform this.saveOrCancel)}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @close event="keyup"}}
               {{this.validations.attach "username"}}
             />
             <YupValidationMessage
@@ -439,7 +440,8 @@ export default class NewUserComponent extends Component {
               type="text"
               value={{this.password}}
               {{on "input" (pick "target.value" this.setPassword)}}
-              {{on "keyup" (perform this.saveOrCancel)}}
+              {{onKey "Enter" (perform this.save) event="keyup"}}
+              {{onKey "Escape" @close event="keyup"}}
               {{this.validations.attach "password"}}
             />
             <YupValidationMessage
