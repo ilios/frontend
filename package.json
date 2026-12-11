@@ -17,7 +17,7 @@
   "scripts": {
     "build": "STRIP_TEST_SELECTORS=true vite build",
     "format": "prettier . --cache --write",
-    "prettier": "prettier . --cache",
+    "prettier": "prettier . --cache --check",
     "lint": "pnpm --parallel run \"/^lint:(css|hbs|js|intl)$/\"",
     "lint:css": "stylelint \"**/*.css\"",
     "lint:css:fix": "pnpm lint:css -- --fix",
