@@ -105,8 +105,8 @@ export default class SchoolsRootComponent extends Component {
                     value={{this.title}}
                     placeholder={{t "general.schoolTitlePlaceholder"}}
                     {{on "input" (pick "target.value" (set this "title"))}}
-                    {{onKey "Enter" (perform this.save) event='keyup'}}
-                    {{onKey 'Escape' this.closeNewSchoolForm event='keyup'}}
+                    {{onKey "Enter" (perform this.save) event="keyup"}}
+                    {{onKey "Escape" this.closeNewSchoolForm event="keyup"}}
                     {{this.validations.attach "title"}}
                   />
                   <YupValidationMessage
@@ -124,8 +124,8 @@ export default class SchoolsRootComponent extends Component {
                     value={{this.iliosAdministratorEmail}}
                     placeholder={{t "general.administratorEmailPlaceholder"}}
                     {{on "input" (pick "target.value" (set this "iliosAdministratorEmail"))}}
-                    {{onKey "Enter" (perform this.save) event='keyup'}}
-                    {{onKey 'Escape' this.closeNewSchoolForm event='keyup'}}
+                    {{onKey "Enter" (perform this.save) event="keyup"}}
+                    {{onKey "Escape" this.closeNewSchoolForm event="keyup"}}
                     {{this.validations.attach "iliosAdministratorEmail"}}
                   />
                   <YupValidationMessage
