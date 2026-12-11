@@ -306,11 +306,11 @@ export default class LearningmaterialManagerComponent extends Component {
             <div class="overview-content">
 
               {{#if this.isFile}}
-                <div class="overview-block filename">
+                <div class="overview-block">
                   <label>
                     {{t "general.file"}}:
                   </label>
-                  <span class="downloadurl">
+                  <span class="downloadurl" data-test-downloadurl>
                     {{#if (eq this.mimetype "application/pdf")}}
                       <a href="{{this.absoluteFileUri}}?inline">{{this.filename}}</a>
                       <a href={{this.absoluteFileUri}} target="_blank" rel="noopener noreferrer">
@@ -332,11 +332,11 @@ export default class LearningmaterialManagerComponent extends Component {
                 </div>
               {{/if}}
               {{#if this.isLink}}
-                <div class="overview-block weblink">
+                <div class="overview-block">
                   <label>
                     {{t "general.link"}}:
                   </label>
-                  <span class="link">
+                  <span class="link" data-test-link>
                     <a
                       href={{this.link}}
                       target="_blank"
@@ -357,17 +357,17 @@ export default class LearningmaterialManagerComponent extends Component {
                   <label>
                     {{t "general.citation"}}:
                   </label>
-                  <span class="citation">
+                  <span data-test-citation>
                     {{this.citation}}
                   </span>
                 </div>
               {{/if}}
 
-              <div class="overview-block" data-test-lm-upload-date>
+              <div class="overview-block">
                 <label>
                   {{t "general.uploadDate"}}:
                 </label>
-                <span class="upload-date">
+                <span data-test-upload-date>
                   {{formatDate this.uploadDate day="2-digit" month="2-digit" year="numeric"}}
                 </span>
               </div>
@@ -378,11 +378,11 @@ export default class LearningmaterialManagerComponent extends Component {
                     {{t "general.copyrightPermission"}}:
                   </label>
                   {{#if this.copyrightPermission}}
-                    <span class="copyrightpermission add">
+                    <span class="add" data-test-copyrightpermission>
                       {{t "general.yes"}}
                     </span>
                   {{else}}
-                    <span class="copyrightpermission remove">
+                    <span class="remove" data-test-copyrightpermission>
                       {{t "general.no"}}
                     </span>
                   {{/if}}
@@ -393,38 +393,37 @@ export default class LearningmaterialManagerComponent extends Component {
                   <label>
                     {{t "general.copyrightRationale"}}:
                   </label>
-                  <span class="copyrightrationale">
+                  <span data-test-copyrightrationale>
                     {{this.copyrightRationale}}
                   </span>
                 </div>
               {{/if}}
 
-              <div class="overview-block" data-test-lm-owning-user>
+              <div class="overview-block">
                 <label>
                   {{t "general.owner"}}:
                 </label>
-                <span class="owninguser">
+                <span data-test-owning-user>
                   <UserNameInfo @user={{this.owningUser}} />
                 </span>
               </div>
-              <div class="overview-block" data-test-lm-content-author>
+              <div class="overview-block">
                 <label>
                   {{t "general.contentAuthor"}}:
                 </label>
-                <span class="originalauthor">
+                <span data-test-original-author>
                   {{this.originalAuthor}}
                 </span>
               </div>
-              <div class="overview-block" data-test-lm-user-role>
+              <div class="overview-block">
                 <label>
                   {{t "general.userRole"}}:
                 </label>
-                <span class="userrole">
+                <span data-test-user-role>
                   {{this.userRoleTitle}}
                 </span>
               </div>
-
-              <div class="overview-block" data-test-accessibility-agreement>
+              <div class="overview-block">
                 {{#if @editable}}
                   <div class="marked-accessible-toggle">
                     <label for="meets-accessibility-requirements">
@@ -453,14 +452,14 @@ export default class LearningmaterialManagerComponent extends Component {
                   <label>
                     {{t "general.markedAccessible"}}:
                   </label>
-                  <span class="markedaccessible add" data-test-marked-accessible-value>
+                  <span class="add" data-test-marked-accessible-value>
                     {{t "general.yes"}}
                   </span>
                 {{else}}
                   <label>
                     {{t "general.markedAccessible"}}:
                   </label>
-                  <span class="markedaccessible remove" data-test-marked-accessible-value>
+                  <span class="remove" data-test-marked-accessible-value>
                     {{t "general.no"}}
                   </span>
                 {{/if}}
@@ -469,7 +468,8 @@ export default class LearningmaterialManagerComponent extends Component {
           </section>
 
           <section class="content">
-            <div class="item displayname">
+
+            <div class="item" data-test-displayname>
               <label for="displayname-{{templateId}}">
                 {{t "general.displayName"}}:
               </label>
@@ -493,6 +493,7 @@ export default class LearningmaterialManagerComponent extends Component {
                 </span>
               {{/if}}
             </div>
+
             <div class="item status required">
               <div>
                 <label for="status-{{templateId}}">
@@ -513,14 +514,14 @@ export default class LearningmaterialManagerComponent extends Component {
               </div>
 
               <div>
-                <label for="required">
+                <label for="required-{{templateId}}">
                   {{t "general.required"}}:
                 </label>
                 {{#if @editable}}
                   <input
+                    id="required-{{templateId}}"
                     type="checkbox"
                     checked={{this.required}}
-                    id="required"
                     {{on "click" (set this "required" (not this.required))}}
                     data-test-required-checkbox
                   />
@@ -540,7 +541,7 @@ export default class LearningmaterialManagerComponent extends Component {
               <label>
                 {{t "general.description"}}:
               </label>
-              <span class="description normalize-external-editor">
+              <span class="description normalize-external-editor" data-test-description>
                 {{#if (and @editable this.isLinkedOnlyOnce)}}
                   <HtmlEditor @content={{this.description}} @update={{set this "description"}} />
                 {{else}}
@@ -551,8 +552,9 @@ export default class LearningmaterialManagerComponent extends Component {
                 {{/if}}
               </span>
             </div>
+
             <div class="item">
-              <div class="notes normalize-external-editor">
+              <div class="normalize-external-editor" data-test-instructional-notes>
                 <label>
                   {{t "general.instructionalNotes"}}:
                 </label>
@@ -567,14 +569,14 @@ export default class LearningmaterialManagerComponent extends Component {
               </div>
 
               <div class="publicnotes">
-                <label for="show-notes-to-students">
+                <label for="public-notes-{{templateId}}">
                   {{t "general.showNotesToStudents"}}:
                 </label>
                 {{#if @editable}}
                   <input
+                    id="public-notes-{{templateId}}"
                     type="checkbox"
                     checked={{this.publicNotes}}
-                    id="show-notes-to-students"
                     {{on "click" (set this "publicNotes" (not this.publicNotes))}}
                     data-test-public-notes-checkbox
                   />
@@ -596,10 +598,10 @@ export default class LearningmaterialManagerComponent extends Component {
               </label>
               <TimedReleaseSchedule @startDate={{this.startDate}} @endDate={{this.endDate}} />
               <div class="timed-release-dates">
-                <div class="timed-release-start">
+                <div>
                   {{#if this.startDate}}
                     <div class="item start">
-                      <div class="start-date">
+                      <div data-test-start-date>
                         <label>
                           {{t "general.startDate"}}:
                         </label>
@@ -612,7 +614,7 @@ export default class LearningmaterialManagerComponent extends Component {
                           {{formatDate this.startDate day="2-digit" month="2-digit" year="numeric"}}
                         {{/if}}
                       </div>
-                      <div class="start-time">
+                      <div data-test-start-time>
                         <label>
                           {{t "general.startTime"}}:
                         </label>
@@ -656,10 +658,10 @@ export default class LearningmaterialManagerComponent extends Component {
                     </p>
                   {{/if}}
                 </div>
-                <div class="timed-release-end">
+                <div>
                   {{#if this.endDate}}
                     <div class="item end">
-                      <div class="end-date">
+                      <div data-test-end-date>
                         <label>
                           {{t "general.endDate"}}:
                         </label>
@@ -672,7 +674,7 @@ export default class LearningmaterialManagerComponent extends Component {
                           {{formatDate this.endDate day="2-digit" month="2-digit" year="numeric"}}
                         {{/if}}
                       </div>
-                      <div class="end-time">
+                      <div data-test-end-time>
                         <label>
                           {{t "general.endTime"}}:
                         </label>
@@ -723,6 +725,7 @@ export default class LearningmaterialManagerComponent extends Component {
                 </div>
               </div>
             </div>
+
             {{#if @showMeSH}}
               <MeshManager
                 @terms={{this.terms}}
@@ -732,6 +735,7 @@ export default class LearningmaterialManagerComponent extends Component {
                 @targetItemTitle={{this.title}}
               />
             {{/if}}
+
             <div class="buttons">
               {{#if @editable}}
                 <button
