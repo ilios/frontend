@@ -383,4 +383,45 @@ module('Integration | Component | new user', function (hooks) {
     assert.strictEqual(Number(primaryCohort.id), 10);
     assert.verifySteps(['transitionToUser called']);
   });
+
+  test.each(
+    'pressing Escape in input field closes form',
+    ['firstName', 'lastName', 'middleName', 'campusId', 'otherId', 'email', 'phone', 'username', 'password'],
+    async function (assert, fieldName) {
+      this.set('cancel', () => {
+        assert.step('cancel called');
+      });
+      await render(
+        <template><NewUser @close={{this.cancel}} @transitionToUser={{(noop)}} /></template>,
+      );
+      await component[fieldName].focus();
+      await component[fieldName].cancel();
+      assert.verifySteps(['cancel called']);
+    },
+  );
+  test.each(
+    'pressing Enter in input field closes form',
+    ['firstName', 'lastName', 'middleName', 'campusId', 'otherId', 'email', 'phone', 'username', 'password'],
+    async function (assert, fieldName) {
+      this.set('transitionToUser', () => {
+        assert.step('transitionToUser called');
+      });
+      await render(
+        <template>
+          <NewUser @close={{(noop)}} @transitionToUser={{this.transitionToUser}} />
+        </template>,
+      );
+
+      await component.firstName.set('first');
+      await component.lastName.set('last');
+      await component.campusId.set('campusid');
+      await component.email.set('test@test.com');
+      await component.username.set('user123');
+      await component.password.set('password123');
+
+      await component[fieldName].focus();
+      await component[fieldName].submit();
+      assert.verifySteps(['transitionToUser called']);
+    },
+  );
 });
