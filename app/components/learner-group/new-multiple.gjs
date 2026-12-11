@@ -1,11 +1,11 @@
 import { uniqueId } from '@ember/helper';
 import { on } from '@ember/modifier';
-import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
+import onKey from 'ember-keyboard/modifiers/on-key';
 import set from 'ember-set-helper/helpers/set';
 import { number } from 'yup';
 
@@ -33,21 +33,10 @@ export default class LearnerGroupNewMultipleComponent extends Component {
     await this.args.generateNewLearnerGroups(this.numberOfGroups);
   });
 
-  @action
-  async keyboard({ keyCode }) {
-    if (13 === keyCode) {
-      await this.save.perform();
-      return;
-    }
-
-    if (27 === keyCode) {
-      this.args.cancel();
-    }
-  }
   <template>
     {{#let (uniqueId) as |templateId|}}
       <div class="form" data-test-learner-group-new-multiple>
-        <div class="item">
+        <div class="item" data-test-numgroups>
           <label for="groups-{{templateId}}">
             {{t "general.numberOfGroups"}}:
           </label>
@@ -58,7 +47,8 @@ export default class LearnerGroupNewMultipleComponent extends Component {
             disabled={{this.save.isRunning}}
             placeholder={{t "general.numberOfGroupsToGenerate"}}
             value={{this.numberOfGroups}}
-            {{on "keyup" this.keyboard}}
+            {{onKey "Enter" (perform this.save) event="keyup"}}
+            {{onKey "Escape" @cancel event="keyup"}}
             {{on "input" (pick "target.value" (set this "numberOfGroups"))}}
             {{this.validations.attach "numberOfGroups"}}
           />

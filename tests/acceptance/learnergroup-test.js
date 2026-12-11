@@ -136,7 +136,7 @@ module('Acceptance | Learner Group', function (hooks) {
     assert.ok(page.root.subgroups.newLearnerGroupForm.singleGroupSelected);
     assert.notOk(page.root.subgroups.newLearnerGroupForm.multipleGroupSelected);
     await page.root.subgroups.newLearnerGroupForm.chooseMultipleGroups();
-    await page.root.subgroups.newLearnerGroupForm.multiple.set('5');
+    await page.root.subgroups.newLearnerGroupForm.multiple.numberOfGroups.set('5');
     await page.root.subgroups.newLearnerGroupForm.multiple.save();
 
     assert.strictEqual(page.root.subgroups.list.items.length, 7);
@@ -151,7 +151,7 @@ module('Acceptance | Learner Group', function (hooks) {
     // add two more subgroups
     await page.root.subgroups.toggleNewLearnerGroupForm();
     await page.root.subgroups.newLearnerGroupForm.chooseMultipleGroups();
-    await page.root.subgroups.newLearnerGroupForm.multiple.set('2');
+    await page.root.subgroups.newLearnerGroupForm.multiple.numberOfGroups.set('2');
     await page.root.subgroups.newLearnerGroupForm.multiple.save();
     await takeScreenshot(assert, 'toggleNewLearnerGroupForm +2 subgroups');
 
