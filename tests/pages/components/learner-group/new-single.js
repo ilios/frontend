@@ -5,7 +5,7 @@ import {
   isPresent,
   isVisible,
   property,
-  text,
+  text, triggerable,
 } from 'ember-cli-page-object';
 
 const definition = {
@@ -13,6 +13,8 @@ const definition = {
   title: {
     scope: '[data-test-title]',
     set: fillable('input'),
+    submit: triggerable('keyup', 'input', { eventProperties: { key: 'Enter' } }),
+    cancel: triggerable('keyup', 'input', { eventProperties: { key: 'Escape' } }),
     hasError: isPresent('[data-test-title-validation-error-message]'),
     error: text('[data-test-title-validation-error-message]'),
   },
