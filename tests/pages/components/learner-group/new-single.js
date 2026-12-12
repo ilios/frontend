@@ -5,7 +5,8 @@ import {
   isPresent,
   isVisible,
   property,
-  text, triggerable,
+  text,
+  triggerable,
 } from 'ember-cli-page-object';
 
 const definition = {
