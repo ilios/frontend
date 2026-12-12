@@ -10,7 +10,12 @@ import {
 
 const definition = {
   scope: '[data-test-new-single-learner-group]',
-  title: fillable('[data-test-title] input'),
+  title: {
+    scope: '[data-test-title]',
+    set: fillable('input'),
+    hasError: isPresent('[data-test-title-validation-error-message]'),
+    error: text('[data-test-title-validation-error-message]'),
+  },
   save: clickable('.done'),
   cancel: clickable('.cancel'),
   isVisible: isVisible(),
@@ -18,8 +23,6 @@ const definition = {
   willFill: property('checked', '[data-test-fill] input'),
   fillWithCohort: clickable('[data-test-fill]'),
   doNotFillWithCohort: clickable('[data-test-no-fill]'),
-  hasError: isPresent('[data-test-title-validation-error-message]'),
-  error: text('[data-test-title-validation-error-message]'),
 };
 
 export default definition;
