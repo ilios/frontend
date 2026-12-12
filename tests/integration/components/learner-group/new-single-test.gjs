@@ -43,6 +43,20 @@ module('Integration | Component | learner-group/new-single', function (hooks) {
     assert.verifySteps(['save called']);
   });
 
+  test('cancel', async function (assert) {
+    this.set('cancel', () => {
+      assert.step('cancel called');
+    });
+    await render(
+      <template>
+        <NewSingle @save={{(noop)}} @cancel={{this.cancel}} @fillModeSupported={{true}} />
+      </template>,
+    );
+    await component.cancel();
+    assert.verifySteps(['cancel called']);
+  });
+
+
   test('save filled', async function (assert) {
     this.set('save', (title, fill) => {
       assert.step('save called');
