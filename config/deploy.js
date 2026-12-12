@@ -23,37 +23,6 @@ module.exports = function (deployTarget) {
         return `/${context.archiveName}`;
       },
     },
-    'json-config': {
-      jsonBlueprint(context, pluginHelper) {
-        const jsonBlueprint = pluginHelper.readConfigDefault('jsonBlueprint');
-        jsonBlueprint.meta.selector = 'meta';
-        jsonBlueprint.meta.attributes.push('charset');
-        jsonBlueprint.meta.attributes.push('http-equiv');
-        jsonBlueprint.link.attributes.push('sizes');
-        jsonBlueprint.link.attributes.push('type');
-        jsonBlueprint.link.attributes.push('as');
-        jsonBlueprint.link.attributes.push('crossorigin');
-        jsonBlueprint.script.includeContent = true;
-        jsonBlueprint.script.attributes.push('type');
-        jsonBlueprint.style = {
-          selector: 'style',
-          attributes: ['type'],
-          includeContent: true,
-        };
-        jsonBlueprint.noScript = {
-          selector: 'noscript',
-          attributes: false,
-          includeHtmlContent: true,
-        };
-        jsonBlueprint.div = {
-          selector: '[data-deploy]',
-          attributes: ['id', 'class'],
-          includeHtmlContent: true,
-        };
-
-        return jsonBlueprint;
-      },
-    },
   };
 
   if (['staging', 'pr-preview'].includes(deployTarget)) {
