@@ -38,7 +38,7 @@ module('Integration | Component | learner-group/new-single', function (hooks) {
         <NewSingle @save={{this.save}} @cancel={{(noop)}} @fillModeSupported={{true}} />
       </template>,
     );
-    await component.title('new group');
+    await component.title.set('new group');
     await component.save();
     assert.verifySteps(['save called']);
   });
@@ -54,7 +54,7 @@ module('Integration | Component | learner-group/new-single', function (hooks) {
         <NewSingle @save={{this.save}} @cancel={{(noop)}} @fillModeSupported={{true}} />
       </template>,
     );
-    await component.title('new group');
+    await component.title.set('new group');
     assert.ok(component.canFill);
     await component.fillWithCohort();
     await component.save();
@@ -64,16 +64,16 @@ module('Integration | Component | learner-group/new-single', function (hooks) {
   test('validation fails if title is too short', async function (assert) {
     await render(<template><NewSingle @save={{(noop)}} @cancel={{(noop)}} /></template>);
     assert.notOk(component.hasError);
-    await component.title('a');
+    await component.title.set('a');
     await component.save();
-    assert.strictEqual(component.error, 'Title is too short (minimum is 3 characters)');
+    assert.strictEqual(component.title.error, 'Title is too short (minimum is 3 characters)');
   });
 
   test('validation fails if title is too long', async function (assert) {
     await render(<template><NewSingle @save={{(noop)}} @cancel={{(noop)}} /></template>);
     assert.notOk(component.hasError);
-    await component.title('0123456789'.repeat(21));
+    await component.title.set('0123456789'.repeat(21));
     await component.save();
-    assert.strictEqual(component.error, 'Title is too long (maximum is 60 characters)');
+    assert.strictEqual(component.title.error, 'Title is too long (maximum is 60 characters)');
   });
 });
