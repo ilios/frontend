@@ -162,17 +162,30 @@ export default class MeshManagerComponent extends Component {
         {{#if @editable}}
           <div class="mesh-search" data-test-mesh-search>
             <label for="mesh-search-{{templateId}}">{{t "general.searchMesh"}}:</label>
-            <input
-              id="mesh-search-{{templateId}}"
-              {{focus}}
-              autocomplete="off"
-              class="search-input"
-              type="search"
-              value={{this.query}}
-              placeholder={{t "general.search"}}
-              {{on "input" this.update}}
-              {{onKey "Escape" this.clear event="keyup"}}
-            />
+            {{#if @ignoreFocus}}
+              <input
+                id="mesh-search-{{templateId}}"
+                autocomplete="off"
+                class="search-input"
+                type="search"
+                value={{this.query}}
+                placeholder={{t "general.search"}}
+                {{on "input" this.update}}
+                {{onKey "Escape" this.clear event="keyup"}}
+              />
+            {{else}}
+              <input
+                id="mesh-search-{{templateId}}"
+                {{focus}}
+                autocomplete="off"
+                class="search-input"
+                type="search"
+                value={{this.query}}
+                placeholder={{t "general.search"}}
+                {{on "input" this.update}}
+                {{onKey "Escape" this.clear event="keyup"}}
+              />
+            {{/if}}
           </div>
         {{/if}}
         <div data-test-search-results-container>
