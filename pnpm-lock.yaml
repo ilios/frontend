@@ -542,6 +542,9 @@ importers:
       stylelint-scss:
         specifier: ^7.5.0
         version: 7.5.0(stylelint@18.2.0)
+      tar:
+        specifier: ^8.1.8
+        version: 8.1.8
       testem:
         specifier: ^3.21.5
         version: 3.21.5(@babel/core@7.29.19(supports-color@8.1.1))(ejs@3.1.10)(handlebars@4.7.10)(supports-color@8.1.1)(underscore@1.13.8)
@@ -6632,6 +6635,10 @@ packages:
   tapable@2.3.6:
     resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
+
+  tar@8.1.8:
+    resolution: {integrity: sha512-VXHSeNtzzt82VTI7WeGKcCtH1KiYYYcGk6aghfJpVlIlqxzM6TV9oI7cgJede3gEOkUMDHXBQZ8vnvr7ztvSLw==}
+    engines: {node: '>=22'}
 
   terser@5.51.4:
     resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
@@ -14490,6 +14497,8 @@ snapshots:
       yaml-types: 0.4.0(yaml@2.9.1)
 
   tapable@2.3.6: {}
+
+  tar@8.1.8: {}
 
   terser@5.51.4:
     dependencies:

@@ -159,6 +159,7 @@
     "stylelint-config-standard": "^41.0.0",
     "stylelint-scales": "^6.0.0",
     "stylelint-scss": "^7.5.0",
+    "tar": "^8.1.8",
     "testem": "^3.21.5",
     "tracked-built-ins": "^4.1.2",
     "validator": "^13.15.35",
