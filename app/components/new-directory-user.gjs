@@ -264,7 +264,7 @@ export default class NewDirectoryUserComponent extends Component {
           isPresent(result.email) &&
           isPresent(result.campusId);
 
-        result.fullName = result.displayName.length
+        result.fullName = result.displayName?.length
           ? result.displayName
           : `${result.firstName} ${result.lastName}`;
         return result;
