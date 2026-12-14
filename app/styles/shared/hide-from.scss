@@ -1,0 +1,25 @@
+@use "../mixins" as m;
+
+.hide-from-phone-screen {
+  display: none;
+
+  @include m.for-tablet-and-up {
+    display: revert;
+  }
+}
+
+.hide-from-small-screen {
+  display: none;
+
+  @include m.for-laptop-and-up {
+    display: revert;
+  }
+}
+
+.hide-from-large-screen {
+  display: none;
+
+  @include m.for-smaller-than-laptop {
+    display: revert;
+  }
+}
