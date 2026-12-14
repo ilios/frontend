@@ -599,7 +599,7 @@ export default class LearningmaterialManagerComponent extends Component {
                 {{t "general.timedRelease"}}:
               </label>
               <TimedReleaseSchedule @startDate={{this.startDate}} @endDate={{this.endDate}} />
-              <div class="timed-release-dates">
+              <div class="timed-release-dates buttons">
                 <div>
                   {{#if this.startDate}}
                     <div class="item start">
@@ -640,7 +640,7 @@ export default class LearningmaterialManagerComponent extends Component {
                     </div>
                     {{#if @editable}}
                       <button
-                        class="remove-date"
+                        class="remove-date cancel"
                         type="button"
                         {{on "click" (fn (set this "startDate") null)}}
                       >
@@ -650,7 +650,7 @@ export default class LearningmaterialManagerComponent extends Component {
                   {{else if @editable}}
                     <p>
                       <button
-                        class="add-date"
+                        class="add-date done"
                         type="button"
                         data-test-add-start-date
                         {{on "click" (fn this.addDate "startDate")}}
@@ -705,7 +705,7 @@ export default class LearningmaterialManagerComponent extends Component {
                     </div>
                     {{#if @editable}}
                       <button
-                        class="remove-date"
+                        class="remove-date cancel"
                         type="button"
                         {{on "click" (fn (set this "endDate") null)}}
                       >
@@ -715,7 +715,7 @@ export default class LearningmaterialManagerComponent extends Component {
                   {{else if @editable}}
                     <p>
                       <button
-                        class="add-date"
+                        class="add-date done"
                         type="button"
                         data-test-add-end-date
                         {{on "click" (fn this.addDate "endDate")}}
@@ -746,6 +746,7 @@ export default class LearningmaterialManagerComponent extends Component {
                   type="button"
                   disabled={{this.save.isRunning}}
                   {{on "click" (perform this.save)}}
+                  data-test-save
                 >
                   {{#if this.save.isRunning}}
                     <LoadingSpinner />
@@ -753,7 +754,7 @@ export default class LearningmaterialManagerComponent extends Component {
                     {{t "general.done"}}
                   {{/if}}
                 </button>
-                <button class="cancel" type="button" {{on "click" @closeManager}}>
+                <button class="cancel" type="button" {{on "click" @closeManager}} data-test-cancel>
                   {{t "general.cancel"}}
                 </button>
               {{else}}

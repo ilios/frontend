@@ -140,8 +140,15 @@
     }
 
     .timed-release-dates {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+
+      .start,
+      .end {
+        display: flex;
+        flex-wrap: wrap;
+      }
     }
 
     .start,
@@ -163,6 +170,11 @@
 
     .time-picker {
       gap: 0.5em;
+
+      select {
+        // massage so that AM/PM selector value fits w/o being cutoff
+        min-width: 4.5rem;
+      }
     }
   }
 }
