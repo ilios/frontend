@@ -3,24 +3,19 @@ const API_VERSION = require('./api-version.js');
 module.exports = function (deployTarget) {
   var ENV = {
     build: {},
+    pipeline: {},
     's3-index': {
       region: 'us-west-2',
-      filePattern(context) {
-        return context.archiveName;
-      },
-      distDir(context) {
-        return context.archivePath;
+      filePattern() {
+        return 'frontend.tar.gz';
       },
     },
     'revision-data': {
       type: 'git-commit',
     },
-    archive: {
-      archiveName: 'frontend.tar.gz',
-    },
     cloudfront: {
-      objectPaths(context) {
-        return `/${context.archiveName}`;
+      objectPaths() {
+        return '/frontend.tar.gz';
       },
     },
   };
