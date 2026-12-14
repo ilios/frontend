@@ -4,6 +4,7 @@ import { babel } from '@rollup/plugin-babel';
 import { defineConfig } from 'vite';
 
 import compressAssets from './lib/compress-assets.mjs';
+import createJsonIndex from './lib/create-json-index.mjs';
 import errorHandler from './lib/error-handler.mjs';
 import loadingAnimation from './lib/loading-animation.mjs';
 import newVersion from './lib/new-version.mjs';
@@ -32,5 +33,6 @@ export default defineConfig({
     newVersion(),
     loadTranslations(),
     compressAssets(),
+    createJsonIndex(),
   ],
 });

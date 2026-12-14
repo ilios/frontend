@@ -86,6 +86,7 @@
     "babel-plugin-ember-template-compilation": "^4.0.1",
     "browserslist": "^4.29.3",
     "caniuse-db": "^1.0.30001819",
+    "cheerio": "^1.2.0",
     "color": "^5.0.3",
     "decorator-transforms": "^2.4.0",
     "ember-a11y-refocus": "^5.2.1",
