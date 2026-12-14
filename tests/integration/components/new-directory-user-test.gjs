@@ -679,4 +679,56 @@ module('Integration | Component | new-directory-user', function (hooks) {
       'application/directory/search API called',
     ]);
   });
+
+  test('directory search works if displayName is NULL #7641', async function (assert) {
+    await this.server.create('user-role', {
+      id: 4,
+      title: 'Student',
+    });
+    const searchResult = {
+      firstName: 'first',
+      lastName: 'last',
+      displayName: null,
+      campusId: '123',
+      email: 'user1@example.edu',
+      telephoneNumber: '805',
+      username: 'test',
+      user: null,
+    };
+    this.server.get('/application/config', () => {
+      assert.step('application/config API called');
+      return {
+        config: {
+          locale: 'en',
+          type: 'ldap',
+          userSearchType: 'ldap',
+        },
+      };
+    });
+    this.server.get('/application/directory/search', () => {
+      assert.step('application/directory/search API called');
+      return {
+        results: [searchResult],
+      };
+    });
+    await render(
+      <template>
+        <NewDirectoryUser
+          @close={{(noop)}}
+          @setSearchTerms={{(noop)}}
+          @transitionToUser={{(noop)}}
+          @searchTerms="searchterm"
+        />
+      </template>,
+    );
+
+    assert.strictEqual(component.searchResults.length, 1);
+    assert.ok(component.searchResults[0].userCanBeAdded);
+    assert.strictEqual(component.searchResults[0].name, 'first last');
+
+    assert.verifySteps([
+      'application/config API called',
+      'application/directory/search API called',
+    ]);
+  });
 });
