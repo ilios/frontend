@@ -168,11 +168,3 @@ b {
 .backtolink {
   margin: 0.5rem;
 }
-
-.hide-from-small-screen {
-  @include m.hide-from-small-screen;
-}
-
-.hide-from-large-screen {
-  @include m.hide-from-large-screen;
-}

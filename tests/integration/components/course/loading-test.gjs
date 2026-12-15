@@ -1,6 +1,6 @@
 import { render } from '@ember/test-helpers';
 import Loading from 'frontend/components/course/loading';
-import { setupRenderingTest } from 'frontend/tests/helpers';
+import { setupRenderingTest, takeComponentScreenshot } from 'frontend/tests/helpers';
 import { setupMSW } from 'frontend/tests/msw';
 import { module, test } from 'qunit';
 
@@ -16,8 +16,15 @@ module('Integration | Component | course/loading', function (hooks) {
     const courseModel = await this.owner.lookup('service:store').findRecord('course', course.id);
     this.set('course', courseModel);
 
-    await render(<template><Loading @course={{this.course}} /></template>);
+    await render(
+      <template>
+        <div>
+          <Loading @course={{this.course}} />
+        </div>
+      </template>,
+    );
     assert.dom('[data-test-course-loading]').hasAttribute('aria-hidden', 'true');
     assert.dom('[data-test-course-loading] .header').exists();
+    await takeComponentScreenshot(assert);
   });
 });
