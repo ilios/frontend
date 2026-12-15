@@ -296,7 +296,7 @@ module('Acceptance | Learner Groups', function (hooks) {
     await page.toggleNewLearnerGroupForm();
     await takeScreenshot(assert);
     assert.ok(page.newLearnerGroupForm.single.isVisible);
-    await page.newLearnerGroupForm.single.title(newTitle);
+    await page.newLearnerGroupForm.single.title.set(newTitle);
     assert.notOk(page.newLearnerGroupForm.single.willFill);
     await page.newLearnerGroupForm.single.save();
 
@@ -476,7 +476,7 @@ module('Acceptance | Learner Groups', function (hooks) {
     assert.notOk(page.list.isPresent);
     await page.toggleNewLearnerGroupForm();
     assert.ok(page.newLearnerGroupForm.single.isVisible);
-    await page.newLearnerGroupForm.single.title(newTitle);
+    await page.newLearnerGroupForm.single.title.set(newTitle);
     await page.newLearnerGroupForm.single.fillWithCohort();
     assert.ok(page.newLearnerGroupForm.single.willFill);
     await page.newLearnerGroupForm.single.save();
