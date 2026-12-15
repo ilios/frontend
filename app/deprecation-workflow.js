@@ -20,8 +20,16 @@ setupDeprecationWorkflow({
      */
     /* example: */
     /* { handler: 'silence', matchId: 'template-action' }, */
-    { handler: 'silence', matchId: 'warp-drive:deprecate-legacy-request-methods' },
+    { handler: 'silence', matchId: 'deprecate-array-computed-macros' },
+    { handler: 'silence', matchId: 'deprecate-array-proxy' },
+    { handler: 'silence', matchId: 'deprecate-computed-macros' },
+    { handler: 'silence', matchId: 'deprecate-ember-array-a' },
+    { handler: 'silence', matchId: 'deprecate-ember-utils' },
+    { handler: 'silence', matchId: 'deprecate-mixins' },
+    { handler: 'silence', matchId: 'deprecate-object-proxy' },
+    { handler: 'silence', matchId: 'deprecate-promise-proxy-mixin' },
     { handler: 'silence', matchId: 'ember-simple-auth.configuration-resolver' },
     { handler: 'silence', matchId: 'ember-simple-auth.session-main' },
+    { handler: 'silence', matchId: 'warp-drive:deprecate-legacy-request-methods' },
   ],
 });
