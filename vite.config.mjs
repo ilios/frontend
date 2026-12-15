@@ -3,6 +3,9 @@ import { classicEmberSupport, ember, extensions } from '@embroider/vite';
 import { babel } from '@rollup/plugin-babel';
 import { defineConfig } from 'vite';
 
+import archiveBuild from './lib/archive-build.mjs';
+import compressAssets from './lib/compress-assets.mjs';
+import createJsonIndex from './lib/create-json-index.mjs';
 import errorHandler from './lib/error-handler.mjs';
 import loadingAnimation from './lib/loading-animation.mjs';
 import newVersion from './lib/new-version.mjs';
@@ -30,5 +33,8 @@ export default defineConfig({
     errorHandler(),
     newVersion(),
     loadTranslations(),
+    compressAssets(),
+    createJsonIndex(),
+    archiveBuild(),
   ],
 });

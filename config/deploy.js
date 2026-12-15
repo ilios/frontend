@@ -1,73 +1,27 @@
 const API_VERSION = require('./api-version.js');
+const { dirname } = require('node:path');
 
 module.exports = function (deployTarget) {
   var ENV = {
     build: {},
-    pipeline: {
-      runOrder: {
-        archive: { after: ['gzip', 'brotli'] },
-      },
-    },
+    pipeline: {},
     's3-index': {
       region: 'us-west-2',
-      filePattern(context) {
-        return context.archiveName;
+      filePattern() {
+        return 'frontend.tar.gz';
       },
       distDir(context) {
-        return context.archivePath;
+        //the archive is stored on directory above the build
+        return dirname(context.distDir);
       },
     },
     'revision-data': {
       type: 'git-commit',
     },
-    archive: {
-      archiveName: 'frontend.tar.gz',
-    },
     cloudfront: {
-      objectPaths(context) {
-        return `/${context.archiveName}`;
+      objectPaths() {
+        return '/frontend.tar.gz';
       },
-    },
-    'json-config': {
-      jsonBlueprint(context, pluginHelper) {
-        const jsonBlueprint = pluginHelper.readConfigDefault('jsonBlueprint');
-        jsonBlueprint.meta.selector = 'meta';
-        jsonBlueprint.meta.attributes.push('charset');
-        jsonBlueprint.meta.attributes.push('http-equiv');
-        jsonBlueprint.link.attributes.push('sizes');
-        jsonBlueprint.link.attributes.push('type');
-        jsonBlueprint.link.attributes.push('as');
-        jsonBlueprint.link.attributes.push('crossorigin');
-        jsonBlueprint.script.includeContent = true;
-        jsonBlueprint.script.attributes.push('type');
-        jsonBlueprint.style = {
-          selector: 'style',
-          attributes: ['type'],
-          includeContent: true,
-        };
-        jsonBlueprint.noScript = {
-          selector: 'noscript',
-          attributes: false,
-          includeHtmlContent: true,
-        };
-        jsonBlueprint.div = {
-          selector: '[data-deploy]',
-          attributes: ['id', 'class'],
-          includeHtmlContent: true,
-        };
-
-        return jsonBlueprint;
-      },
-    },
-    gzip: {
-      filePattern: '**/*.{js,css,json,ico,map,xml,txt,svg,eot,ttf,webmanifest}',
-      ignorePattern: 'index.json',
-      keep: true,
-    },
-    brotli: {
-      filePattern: '**/*.{js,css,json,ico,map,xml,txt,svg,eot,ttf,webmanifest}',
-      ignorePattern: 'index.json',
-      keep: true,
     },
   };
 
