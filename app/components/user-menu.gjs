@@ -99,7 +99,7 @@ export default class UserMenuComponent extends Component {
           {{onKey "ArrowRight" this.closeMenu event="keyup"}}
           {{onKey "Escape" this.closeMenu event="keyup"}}
           {{onKey "Tab" this.closeMenu event="keyup"}}
-       >
+        >
           <FaIcon @icon={{faUser}} />
           <span id="{{templateId}}-user-menu-title">
             {{this.menuTitle}}
@@ -119,7 +119,7 @@ export default class UserMenuComponent extends Component {
                 {{onKey "Tab" this.closeMenu event="keyup"}}
                 {{onKey "ArrowDown" this.handleArrowDown event="keyup"}}
                 {{onKey "ArrowUp" this.handleArrowUp event="keyup"}}
-               >
+              >
                 <LinkToWithAction
                   @route="myprofile"
                   @action={{set this "isOpen" false}}
@@ -139,7 +139,7 @@ export default class UserMenuComponent extends Component {
                 {{onKey "Tab" this.closeMenu event="keyup"}}
                 {{onKey "ArrowDown" this.handleArrowDown event="keyup"}}
                 {{onKey "ArrowUp" this.handleArrowUp event="keyup"}}
-                >
+              >
                 <LinkToWithAction
                   @route="logout"
                   @action={{set this "isOpen" false}}
