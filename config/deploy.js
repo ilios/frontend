@@ -1,5 +1,6 @@
 const API_VERSION = require('./api-version.js');
-const { dirname } = require('node:path');
+const { resolve } = require('node:path');
+const tmpDir = resolve(__dirname, '../tmp');
 
 module.exports = function (deployTarget) {
   var ENV = {
@@ -10,9 +11,8 @@ module.exports = function (deployTarget) {
       filePattern() {
         return 'frontend.tar.gz';
       },
-      distDir(context) {
-        //the archive is stored on directory above the build
-        return dirname(context.distDir);
+      distDir() {
+        return tmpDir;
       },
     },
     'revision-data': {

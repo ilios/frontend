@@ -30,7 +30,7 @@ const esmParserOptions = {
 };
 
 export default defineConfig([
-  globalIgnores(['dist/', 'coverage/', 'public/mockServiceWorker.js', '!**/.*']),
+  globalIgnores(['dist/', 'tmp/', 'coverage/', 'public/mockServiceWorker.js', '!**/.*']),
   js.configs.recommended,
   eslintConfigPrettier,
   eslintPluginYml.configs.recommended,
