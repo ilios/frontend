@@ -81,8 +81,8 @@ const definition = {
     addStartDate: clickable('[data-test-add-start-date]'),
     addEndDate: clickable('[data-test-add-end-date]'),
     timedReleaseSummary: text('.timed-release-schedule'),
-    save: clickable('.done'),
-    cancel: clickable('.cancel'),
+    save: clickable('[data-test-save]'),
+    cancel: clickable('[data-test-cancel]'),
     meshManager,
     startDate: {
       scope: '[data-test-start-date]',
