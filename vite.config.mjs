@@ -18,6 +18,7 @@ export default defineConfig({
   },
   build: {
     sourcemap: true,
+    chunkSizeWarningLimit: 4000,
   },
   plugins: [
     classicEmberSupport(),
