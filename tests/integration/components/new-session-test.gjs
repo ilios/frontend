@@ -47,6 +47,20 @@ module('Integration | Component | new session', function (hooks) {
     assert.verifySteps(['cancel called']);
   });
 
+  test('cancel on pressing Escape in title field', async function (assert) {
+    this.set('cancel', () => {
+      assert.step('cancel called');
+    });
+    await render(
+      <template>
+        <NewSession @save={{(noop)}} @cancel={{this.cancel}} @sessionTypes={{(array)}} />
+      </template>,
+    );
+    await component.title.set('foo');
+    await component.title.esc();
+    assert.verifySteps(['cancel called']);
+  });
+
   test('save', async function (assert) {
     const newTitle = 'foobar';
     this.set('sessionTypes', [this.sessionType, this.sessionType2]);
