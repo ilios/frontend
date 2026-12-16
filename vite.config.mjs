@@ -13,8 +13,8 @@ import noscript from './lib/noscript.mjs';
 import preloadFonts from './lib/preload-fonts.mjs';
 
 export default defineConfig({
-  css: {
-    devSourcemap: true,
+  dev: {
+    sourcemap: true,
   },
   build: {
     sourcemap: true,
