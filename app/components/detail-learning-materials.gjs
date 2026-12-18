@@ -129,7 +129,8 @@ export default class DetailLearningMaterialsComponent extends Component {
     await lmSubject.save();
     this.displayAddNewForm = false;
     this.type = null;
-    scrollIntoView(this.title);
+    // after saving, immediately go to Manage LM form
+    this.setManagedMaterial(lmSubject);
   });
 
   saveSortOrder = task({ drop: true }, async (learningMaterials) => {

@@ -528,7 +528,7 @@ export default class NewLearningmaterialComponent extends Component {
             {{#if this.prepareSave.isRunning}}
               <LoadingSpinner />
             {{else}}
-              {{t "general.done"}}
+              {{t "general.next"}}
             {{/if}}
           </button>
           <button class="cancel text" type="button" {{on "click" @cancel}}>
