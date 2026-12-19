@@ -60,6 +60,11 @@
     li {
       display: flex;
 
+      button {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
       .remove {
         margin-left: 0.5em;
       }
