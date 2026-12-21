@@ -115,7 +115,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # disable shallow clone for full access to code
-      - uses: sonarsource/sonarqube-scan-action@v8
+      - uses: sonarsource/sonarqube-scan-action@v9
         if: ${{ env.SONAR_TOKEN != '' }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
