@@ -553,7 +553,7 @@ export default class LearnerGroupRootComponent extends Component {
             <label for="location-{{templateId}}">
               {{t "general.defaultLocation"}}:
             </label>
-            <span>
+            <span class="editor-wrapper">
               {{#if @canUpdate}}
                 <EditableField
                   @value={{if
@@ -586,7 +586,7 @@ export default class LearnerGroupRootComponent extends Component {
             <label for="link-{{templateId}}">
               {{t "general.defaultVirtualLearningLink"}}:
             </label>
-            <span>
+            <span class="editor-wrapper">
               {{#if @canUpdate}}
                 <EditableField
                   @value={{if @learnerGroup.url @learnerGroup.url (t "general.clickToEdit")}}

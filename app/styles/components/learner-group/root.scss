@@ -5,12 +5,35 @@
     margin-top: 0.5rem;
 
     .block {
-      display: flex;
-      align-items: flex-start;
+      margin-bottom: 0.5rem;
+
+      @include m.for-tablet-and-up {
+        align-items: center;
+        display: flex;
+        margin-bottom: 0;
+      }
 
       label {
         @include m.ilios-label;
         margin: 0 0.5rem 0 0;
+      }
+
+      .editor-wrapper {
+        display: flex;
+        flex: 1;
+
+        & > *,
+        .content,
+        .editor {
+          align-items: center;
+          display: flex;
+          flex: 1;
+          gap: 0.5em;
+
+          input {
+            flex: 1;
+          }
+        }
       }
 
       &.accommodation-required {
@@ -47,7 +70,7 @@
 
         @include m.for-tablet-and-up {
           flex-direction: row;
-          justify-content: space-between;
+          flex-wrap: wrap;
         }
 
         .multi-button {
