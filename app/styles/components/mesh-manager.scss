@@ -19,7 +19,14 @@
     height: 10rem;
     margin-bottom: 1rem;
     overflow-y: scroll;
-    width: 80%;
+
+    li {
+      padding: 0.5rem;
+
+      &:last-of-type {
+        margin-bottom: 0;
+      }
+    }
 
     button {
       @include m.ilios-button-reset;
@@ -52,6 +59,11 @@
 
     li {
       display: flex;
+
+      button {
+        display: flex;
+        flex-wrap: wrap;
+      }
 
       .remove {
         margin-left: 0.5em;
