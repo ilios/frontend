@@ -114,7 +114,7 @@
     "ember-math-helpers": "^5.0.0",
     "ember-modifier": "^4.3.0",
     "ember-page-title": "^9.1.0",
-    "ember-primitives": "^0.68.1",
+    "ember-primitives": "^0.69.1",
     "ember-qunit": "^9.2.1",
     "ember-qunit-nice-errors": "^3.0.0",
     "ember-resolver": "^13.2.0",
