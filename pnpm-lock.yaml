@@ -543,8 +543,8 @@ importers:
         specifier: ^7.5.0
         version: 7.5.0(stylelint@18.2.0)
       tar:
-        specifier: ^8.1.8
-        version: 8.1.10
+        specifier: ^8.2.2
+        version: 8.2.2
       testem:
         specifier: ^3.21.5
         version: 3.21.5(@babel/core@7.29.21(supports-color@8.1.1))(ejs@3.1.10)(handlebars@4.7.10)(supports-color@8.1.1)(underscore@1.13.8)
@@ -6618,8 +6618,8 @@ packages:
     resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
 
-  tar@8.1.10:
-    resolution: {integrity: sha512-2IlAw0dLp0+kNuJYBrd8mqvIWu7TBJUY3+C0iJW2FvjIKGlzxwVVGN37xrdjvMzCmwxBgDSSYUjJa5LvAvw5Cg==}
+  tar@8.2.2:
+    resolution: {integrity: sha512-SD0n5qq4mQyn/g6I2TpxzUPzMiCquZOH2E6dRmJ/E9PfV6XFz9Al2lKnGjFIBEVG69k8xnkBCmw+RmD1y7M90w==}
     engines: {node: '>=22'}
 
   terser@5.51.4:
@@ -14465,7 +14465,7 @@ snapshots:
 
   tapable@2.3.6: {}
 
-  tar@8.1.10: {}
+  tar@8.2.2: {}
 
   terser@5.51.4:
     dependencies:
