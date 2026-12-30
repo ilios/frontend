@@ -318,8 +318,8 @@ importers:
         specifier: ^4.0.2
         version: 4.0.2
       browserslist:
-        specifier: ^4.29.3
-        version: 4.29.6
+        specifier: ^4.30.0
+        version: 4.30.0
       caniuse-db:
         specifier: ^1.0.30001819
         version: 1.0.30001835
@@ -2808,8 +2808,8 @@ packages:
     peerDependencies:
       browserslist: '*'
 
-  browserslist@4.29.6:
-    resolution: {integrity: sha512-CmVVIQ3RVc5HxYEc9X84GvxK/C8C1wH8TlKAiO7uTxF8PDwt7r8t9Qk3J9NkMOVzX5O/HbLv3yzxZg9HPrnI9w==}
+  browserslist@4.30.0:
+    resolution: {integrity: sha512-t4ozzUM4hG9tl8A7aKwCVFmXBSbKDkYeduivsnuYQ50ZremInN4uYkxAq4AnwqLxOp03cC4cMf3Dl2VkCxOUEQ==}
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
 
@@ -7432,7 +7432,7 @@ snapshots:
     dependencies:
       '@babel/compat-data': 7.29.17
       '@babel/helper-validator-option': 7.29.17
-      browserslist: 4.29.6
+      browserslist: 4.30.0
       lru-cache: 5.1.1
       semver: 6.3.2
 
@@ -8627,8 +8627,8 @@ snapshots:
       '@embroider/macros': 1.21.4(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1)
       '@embroider/reverse-exports': 0.2.0
       assert-never: 1.4.0
-      browserslist: 4.29.6
-      browserslist-to-esbuild: 2.1.1(browserslist@4.29.6)
+      browserslist: 4.30.0
+      browserslist-to-esbuild: 2.1.1(browserslist@4.30.0)
       chalk: 5.6.2
       content-tag: 4.3.0
       debug: 4.4.3(supports-color@8.1.1)
@@ -10146,18 +10146,18 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  browserslist-to-esbuild@2.1.1(browserslist@4.29.6):
+  browserslist-to-esbuild@2.1.1(browserslist@4.30.0):
     dependencies:
-      browserslist: 4.29.6
+      browserslist: 4.30.0
       meow: 13.2.0
 
-  browserslist@4.29.6:
+  browserslist@4.30.0:
     dependencies:
       baseline-browser-mapping: 2.11.45
       caniuse-lite: 1.0.30001835
       electron-to-chromium: 1.5.513
       node-releases: 2.0.70
-      update-browserslist-db: 1.4.0(browserslist@4.29.6)
+      update-browserslist-db: 1.4.0(browserslist@4.30.0)
 
   bser@2.1.2:
     dependencies:
@@ -10430,7 +10430,7 @@ snapshots:
 
   core-js-compat@3.52.0:
     dependencies:
-      browserslist: 4.29.6
+      browserslist: 4.30.0
 
   core-js@2.6.12: {}
 
@@ -11621,7 +11621,7 @@ snapshots:
     dependencies:
       '@mdn/browser-compat-data': 6.1.5
       ast-metadata-inferer: 0.8.1
-      browserslist: 4.29.6
+      browserslist: 4.30.0
       eslint: 9.39.5(supports-color@8.1.1)
       find-up: 5.0.0
       globals: 15.15.0
@@ -14780,9 +14780,9 @@ snapshots:
 
   upath@2.0.1: {}
 
-  update-browserslist-db@1.4.0(browserslist@4.29.6):
+  update-browserslist-db@1.4.0(browserslist@4.30.0):
     dependencies:
-      browserslist: 4.29.6
+      browserslist: 4.30.0
       escalade: 3.2.0
       picocolors: 1.1.1
 
@@ -14899,7 +14899,7 @@ snapshots:
       '@webassemblyjs/ast': 1.14.1
       '@webassemblyjs/wasm-edit': 1.14.1
       '@webassemblyjs/wasm-parser': 1.14.1
-      browserslist: 4.29.6
+      browserslist: 4.30.0
       chrome-trace-event: 1.0.4
       enhanced-resolve: 5.27.3
       events: 3.3.0
