@@ -483,8 +483,8 @@ importers:
         specifier: ^3.0.5
         version: 3.0.5
       msw:
-        specifier: ^3.0.2
-        version: 3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+        specifier: ^3.0.13
+        version: 3.0.13(@types/node@26.6.12)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
       normalize.css:
         specifier: ^8.0.1
         version: 8.0.1
@@ -5468,8 +5468,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  msw@3.0.12:
-    resolution: {integrity: sha512-GzSeNZMpgbo52yi4cthsRtrUdUlHKluJYk48rzGmCzckZgTtFB6SWzupa4zyOdEx8DEQv9HMaJAiqeHY0un6ZQ==}
+  msw@3.0.13:
+    resolution: {integrity: sha512-rMARzZsQELLtLgNggSVNUsxDoqnjtyU+1pLqPUwSEIzbFhOsNYexXggQIAaT1Syro9RkBW3he9XJSooQAMC3zA==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -13216,7 +13216,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  msw@3.0.12(@types/node@26.6.12)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)):
+  msw@3.0.13(@types/node@26.6.12)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@inquirer/confirm': 6.4.2(@types/node@26.6.12)
       '@msw/url': 0.1.3
